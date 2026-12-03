@@ -1,0 +1,249 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #FBF7F3;
+  --color-cream-soft: #F5EFE8;
+  --color-sage: #C9E8D7;
+  --color-forest: #14302B;
+  --color-forest-soft: #1D433C;
+  --color-muted: #596C67;
+  --color-whatsapp: #25D366;
+  --color-gold: #C2A46D;
+  --color-rose-soft: #E9D9D3;
+
+  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-serif: 'Playfair Display', ui-serif, Georgia, serif;
+  --font-script: 'Parisienne', cursive;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #FBF7F3;
+    color: #14302B;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Soft diffused luxury elevation shadows (never harsh black) */
+.nf-depth-card {
+  box-shadow:
+    0 10px 30px -12px rgba(20, 48, 43, 0.08),
+    0 2px 8px -2px rgba(194, 164, 109, 0.12);
+  transition:
+    transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 220ms ease;
+}
+
+@media (hover: hover) {
+  .nf-depth-card:hover {
+    transform: translateY(-4px);
+    box-shadow:
+      0 20px 44px -16px rgba(20, 48, 43, 0.14),
+      0 6px 16px -4px rgba(194, 164, 109, 0.18);
+  }
+}
+
+.nf-depth-card:active {
+  transform: scale(0.992);
+}
+
+.nf-btn-depth {
+  box-shadow:
+    0 8px 22px -8px rgba(20, 48, 43, 0.28),
+    0 2px 6px -1px rgba(20, 48, 43, 0.1);
+  transition:
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 180ms ease;
+}
+
+@media (hover: hover) {
+  .nf-btn-depth:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      0 14px 28px -10px rgba(20, 48, 43, 0.34),
+      0 4px 10px -2px rgba(194, 164, 109, 0.22);
+  }
+}
+
+.nf-btn-depth:active {
+  transform: translateY(0) scale(0.985);
+}
+
+.nf-logo-glow {
+  filter: drop-shadow(0 12px 24px rgba(20, 48, 43, 0.12))
+    drop-shadow(0 4px 10px rgba(194, 164, 109, 0.2));
+}
+
+/* Luminous pearlescent champagne sheen clipped strictly to logo contours */
+.nf-logo-sheen-mask {
+  mask-size: contain;
+  -webkit-mask-size: contain;
+  mask-repeat: no-repeat;
+  -webkit-mask-repeat: no-repeat;
+  mask-position: center;
+  -webkit-mask-position: center;
+  mix-blend-mode: screen;
+  overflow: hidden;
+}
+
+.nf-logo-sheen-band {
+  position: absolute;
+  inset: -25% -40%;
+  background: linear-gradient(
+    115deg,
+    transparent 0%,
+    transparent 34%,
+    rgba(255, 252, 245, 0.14) 42%,
+    rgba(255, 253, 249, 0.62) 48.5%,
+    rgba(232, 206, 152, 0.54) 52.5%,
+    rgba(255, 252, 245, 0.14) 59%,
+    transparent 67%,
+    transparent 100%
+  );
+  will-change: transform, opacity;
+  opacity: 0;
+  transform: translate3d(-125%, -8%, 0);
+  animation: nf-logo-sheen 7.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.4s infinite;
+}
+
+@keyframes nf-logo-sheen {
+  0% {
+    opacity: 0;
+    transform: translate3d(-125%, -8%, 0);
+  }
+  3% {
+    opacity: 1;
+  }
+  25% {
+    opacity: 1;
+    transform: translate3d(125%, 8%, 0);
+  }
+  29% {
+    opacity: 0;
+    transform: translate3d(135%, 10%, 0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(135%, 10%, 0);
+  }
+}
+
+/* Botanical watermark falling leaves — GPU compositor only (transform + opacity) */
+@keyframes nf-leaf-fall-a {
+  0% {
+    opacity: 0;
+    transform: translate3d(0px, -10vh, 0) rotate(-14deg);
+  }
+  10% {
+    opacity: 0.42;
+  }
+  45% {
+    opacity: 0.38;
+    transform: translate3d(34px, 42vh, 0) rotate(22deg);
+  }
+  80% {
+    opacity: 0.34;
+    transform: translate3d(-18px, 84vh, 0) rotate(48deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(12px, 112vh, 0) rotate(68deg);
+  }
+}
+
+@keyframes nf-leaf-fall-b {
+  0% {
+    opacity: 0;
+    transform: translate3d(0px, -12vh, 0) rotate(18deg);
+  }
+  12% {
+    opacity: 0.36;
+  }
+  50% {
+    opacity: 0.34;
+    transform: translate3d(-32px, 48vh, 0) rotate(-18deg);
+  }
+  82% {
+    opacity: 0.28;
+    transform: translate3d(20px, 86vh, 0) rotate(-42deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-10px, 112vh, 0) rotate(-62deg);
+  }
+}
+
+@keyframes nf-leaf-fall-c {
+  0% {
+    opacity: 0;
+    transform: translate3d(0px, -10vh, 0) rotate(-6deg);
+  }
+  14% {
+    opacity: 0.32;
+  }
+  48% {
+    opacity: 0.34;
+    transform: translate3d(24px, 45vh, 0) rotate(28deg);
+  }
+  84% {
+    opacity: 0.26;
+    transform: translate3d(-26px, 88vh, 0) rotate(-12deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(8px, 114vh, 0) rotate(24deg);
+  }
+}
+
+.nf-leaf-a {
+  will-change: transform, opacity;
+  animation: nf-leaf-fall-a linear infinite;
+}
+
+.nf-leaf-b {
+  will-change: transform, opacity;
+  animation: nf-leaf-fall-b linear infinite;
+}
+
+.nf-leaf-c {
+  will-change: transform, opacity;
+  animation: nf-leaf-fall-c linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nf-logo-sheen-band {
+    animation: none !important;
+    opacity: 0 !important;
+    display: none !important;
+  }
+  .nf-leaf-a,
+  .nf-leaf-b,
+  .nf-leaf-c {
+    animation: none !important;
+    opacity: 0.14 !important;
+    transform: translate3d(0, 22vh, 0) !important;
+  }
+}

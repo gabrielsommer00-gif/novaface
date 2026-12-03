@@ -30,8 +30,12 @@ export function AdminAuthView({
       .then((res) => {
         setRequiresSetup(res.requiresSetup);
       })
-      .catch(() => {
-        setError('Não foi possível verificar o estado de autenticação.');
+      .catch((err) => {
+        setError(
+          err instanceof Error
+            ? err.message
+            : 'Não foi possível verificar o estado de autenticação.'
+        );
       })
       .finally(() => setLoading(false));
   }, []);

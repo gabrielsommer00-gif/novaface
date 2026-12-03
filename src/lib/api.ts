@@ -9,22 +9,49 @@ import type {
   Treatment,
 } from '../types.ts';
 
+import { STATIC_PUBLIC_BOOTSTRAP } from './staticCatalog.ts';
+
+class ApiUnavailableError extends Error {
+  constructor(message = 'Serviço de API indisponível.') {
+    super(message);
+    this.name = 'ApiUnavailableError';
+  }
+}
+
 async function requestJson<T>(
   url: string,
   options: RequestInit = {}
 ): Promise<T> {
-  const response = await fetch(url, {
-    ...options,
-    headers: {
-      'Content-Type': 'application/json',
-      ...(options.headers || {}),
-    },
-  });
+  let response: Response;
+  try {
+    response = await fetch(url, {
+      ...options,
+      headers: {
+        'Content-Type': 'application/json',
+        ...(options.headers || {}),
+      },
+    });
+  } catch {
+    throw new ApiUnavailableError('Não foi possível conectar ao servidor.');
+  }
 
-  const data = (await response.json().catch(() => ({}))) as Record<
+  const contentType = (response.headers.get('content-type') || '').toLowerCase();
+  const isJson = contentType.includes('application/json');
+
+  if (!isJson) {
+    throw new ApiUnavailableError(
+      'API dinâmica não detectada nesta hospedagem estática.'
+    );
+  }
+
+  const data = (await response.json().catch(() => null)) as Record<
     string,
     unknown
-  >;
+  > | null;
+
+  if (!data || typeof data !== 'object') {
+    throw new ApiUnavailableError('Resposta inválida do servidor.');
+  }
 
   if (!response.ok) {
     const errMsg =
@@ -37,11 +64,31 @@ async function requestJson<T>(
   return data as T;
 }
 
-export function fetchPublicBootstrap(): Promise<PublicBootstrapData> {
-  return requestJson<PublicBootstrapData>('/api/public/bootstrap');
+function isValidBootstrapPayload(data: unknown): data is PublicBootstrapData {
+  if (!data || typeof data !== 'object') return false;
+  const candidate = data as Partial<PublicBootstrapData>;
+  return Boolean(
+    candidate.settings &&
+      typeof candidate.settings.clinic_name === 'string' &&
+      Array.isArray(candidate.treatments) &&
+      Array.isArray(candidate.professionals) &&
+      Array.isArray(candidate.gallery)
+  );
 }
 
-export function submitEvaluationRequest(payload: {
+export async function fetchPublicBootstrap(): Promise<PublicBootstrapData> {
+  try {
+    const data = await requestJson<PublicBootstrapData>('/api/public/bootstrap');
+    if (isValidBootstrapPayload(data)) {
+      return data;
+    }
+    return STATIC_PUBLIC_BOOTSTRAP;
+  } catch {
+    return STATIC_PUBLIC_BOOTSTRAP;
+  }
+}
+
+export async function submitEvaluationRequest(payload: {
   client_name: string;
   procedure_name: string;
   treatment_id: number | null;
@@ -49,20 +96,39 @@ export function submitEvaluationRequest(payload: {
   message: string;
   lgpd_consent: boolean;
 }): Promise<{ id: number; message: string }> {
-  return requestJson<{ id: number; message: string }>(
-    '/api/public/evaluation-requests',
-    {
-      method: 'POST',
-      body: JSON.stringify(payload),
+  try {
+    return await requestJson<{ id: number; message: string }>(
+      '/api/public/evaluation-requests',
+      {
+        method: 'POST',
+        body: JSON.stringify(payload),
+      }
+    );
+  } catch (err) {
+    if (err instanceof ApiUnavailableError) {
+      return {
+        id: 0,
+        message: 'Solicitação preparada para envio pelo WhatsApp.',
+      };
     }
-  );
+    throw err;
+  }
 }
 
-export function fetchAdminAuthStatus(): Promise<{
+export async function fetchAdminAuthStatus(): Promise<{
   requiresSetup: boolean;
   usesEnvOverride: boolean;
 }> {
-  return requestJson('/api/admin/auth/status');
+  try {
+    return await requestJson('/api/admin/auth/status');
+  } catch (err) {
+    if (err instanceof ApiUnavailableError) {
+      throw new Error(
+        'O painel administrativo requer o servidor Node.js/Express ativo e não está disponível em publicação estática.'
+      );
+    }
+    throw err;
+  }
 }
 
 export function setupAdminPassword(

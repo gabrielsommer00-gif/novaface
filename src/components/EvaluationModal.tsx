@@ -117,17 +117,17 @@ export function EvaluationModal({
       role="dialog"
       aria-modal="true"
       aria-labelledby="eval-modal-title"
-      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-[#14302B]/55 backdrop-blur-xs p-0 sm:p-4"
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-[#241A1D]/55 backdrop-blur-xs p-0 sm:p-4"
     >
-      <div className="relative w-full sm:max-w-lg bg-[#FBF7F3] text-[#14302B] rounded-t-2xl sm:rounded-xl border border-[#14302B]/15 shadow-2xl max-h-[92vh] overflow-y-auto">
-        <div className="sticky top-0 z-10 flex items-center justify-between px-6 py-4 bg-[#FBF7F3] border-b border-[#14302B]/10">
+      <div className="relative w-full sm:max-w-lg bg-[#FDF5F7] text-[#241A1D] rounded-t-2xl sm:rounded-xl border border-[#C27E63]/25 shadow-2xl max-h-[92vh] overflow-y-auto">
+        <div className="sticky top-0 z-10 flex items-center justify-between px-6 py-4 bg-[#FDF5F7] border-b border-[#C27E63]/18">
           <div>
-            <p className="text-xs text-[#596C67]">
+            <p className="text-xs text-[#6E565E]">
               NovaFace — {settings.unit_label}
             </p>
             <h2
               id="eval-modal-title"
-              className="text-xl font-serif text-[#14302B]"
+              className="text-xl font-serif text-[#241A1D]"
             >
               Agendar Minha Avaliação
             </h2>
@@ -136,7 +136,7 @@ export function EvaluationModal({
             type="button"
             onClick={onClose}
             aria-label="Fechar janela de solicitação"
-            className="w-10 h-10 inline-flex items-center justify-center rounded-md text-[#596C67] hover:text-[#14302B] hover:bg-[#14302B]/5 transition-colors"
+            className="w-10 h-10 inline-flex items-center justify-center rounded-md text-[#6E565E] hover:text-[#241A1D] hover:bg-[#241A1D]/5 transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
@@ -145,13 +145,13 @@ export function EvaluationModal({
         <div className="p-6">
           {submittedWaUrl ? (
             <div className="space-y-5">
-              <div className="flex items-start gap-3 p-4 rounded-lg bg-[#C9E8D7]/45 border border-[#14302B]/15">
-                <CheckCircle2 className="w-5 h-5 text-[#14302B] shrink-0 mt-0.5" />
+              <div className="flex items-start gap-3 p-4 rounded-lg bg-[#FBE3E9]/65 border border-[#C27E63]/35">
+                <CheckCircle2 className="w-5 h-5 text-[#241A1D] shrink-0 mt-0.5" />
                 <div className="text-sm leading-relaxed">
-                  <p className="font-medium text-[#14302B]">
+                  <p className="font-medium text-[#241A1D]">
                     Solicitação registrada com sucesso.
                   </p>
-                  <p className="mt-1 text-[#596C67]">
+                  <p className="mt-1 text-[#6E565E]">
                     Esta etapa não confirma um horário automaticamente. Clique
                     no botão abaixo para enviar sua mensagem organizada ao
                     WhatsApp oficial da unidade e combinar o melhor horário com
@@ -164,7 +164,7 @@ export function EvaluationModal({
                 href={submittedWaUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full inline-flex items-center justify-center gap-2.5 px-5 py-3.5 rounded-md bg-[#25D366] text-[#14302B] font-semibold text-sm hover:brightness-95 transition-all min-h-[48px]"
+                className="w-full inline-flex items-center justify-center gap-2.5 px-5 py-3.5 rounded-md bg-[#25D366] text-[#241A1D] font-semibold text-sm hover:brightness-95 transition-all min-h-[48px]"
               >
                 <MessageCircle className="w-5 h-5" />
                 <span>Continuar no WhatsApp oficial ({settings.whatsapp})</span>
@@ -174,14 +174,14 @@ export function EvaluationModal({
               <button
                 type="button"
                 onClick={onClose}
-                className="w-full py-2.5 text-sm text-[#596C67] hover:text-[#14302B] transition-colors"
+                className="w-full py-2.5 text-sm text-[#6E565E] hover:text-[#241A1D] transition-colors"
               >
                 Voltar para a navegação
               </button>
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-4">
-              <p className="text-sm text-[#596C67] leading-relaxed">
+              <p className="text-sm text-[#6E565E] leading-relaxed">
                 Preencha seus dados de contato. Ao finalizar, preparamos a
                 mensagem para o WhatsApp oficial da unidade sem necessidade de
                 cadastro prévio.
@@ -190,7 +190,7 @@ export function EvaluationModal({
               {error && (
                 <div
                   role="alert"
-                  className="p-3.5 rounded-md bg-[#E9D9D3]/60 border border-[#14302B]/20 text-sm text-[#14302B]"
+                  className="p-3.5 rounded-md bg-[#F5D6DF]/75 border border-[#C27E63]/40 text-sm text-[#241A1D]"
                 >
                   {error}
                 </div>
@@ -199,7 +199,7 @@ export function EvaluationModal({
               <div>
                 <label
                   htmlFor="eval-name"
-                  className="block text-sm font-medium text-[#14302B] mb-1.5"
+                  className="block text-sm font-medium text-[#241A1D] mb-1.5"
                 >
                   Nome completo
                 </label>
@@ -210,14 +210,14 @@ export function EvaluationModal({
                   value={clientName}
                   onChange={(e) => setClientName(e.target.value)}
                   placeholder="Como podemos chamar você?"
-                  className="w-full px-3.5 py-2.5 rounded-md bg-white border border-[#14302B]/20 text-sm text-[#14302B] placeholder:text-[#596C67]/60 focus:outline-none focus:ring-2 focus:ring-[#14302B]"
+                  className="w-full px-3.5 py-2.5 rounded-md bg-white border border-[#C27E63]/30 text-sm text-[#241A1D] placeholder:text-[#6E565E]/60 focus:outline-none focus:ring-2 focus:ring-[#241A1D]"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="eval-procedure"
-                  className="block text-sm font-medium text-[#14302B] mb-1.5"
+                  className="block text-sm font-medium text-[#241A1D] mb-1.5"
                 >
                   Procedimento de interesse
                 </label>
@@ -225,7 +225,7 @@ export function EvaluationModal({
                   id="eval-procedure"
                   value={procedureName}
                   onChange={(e) => setProcedureName(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-md bg-white border border-[#14302B]/20 text-sm text-[#14302B] focus:outline-none focus:ring-2 focus:ring-[#14302B]"
+                  className="w-full px-3.5 py-2.5 rounded-md bg-white border border-[#C27E63]/30 text-sm text-[#241A1D] focus:outline-none focus:ring-2 focus:ring-[#241A1D]"
                 >
                   <option value="Avaliação geral / Orientação inicial">
                     Avaliação geral / Orientação inicial
@@ -243,7 +243,7 @@ export function EvaluationModal({
               </div>
 
               <div>
-                <span className="block text-sm font-medium text-[#14302B] mb-1.5">
+                <span className="block text-sm font-medium text-[#241A1D] mb-1.5">
                   Melhor período para contato
                 </span>
                 <div className="grid grid-cols-2 gap-2">
@@ -254,8 +254,8 @@ export function EvaluationModal({
                       onClick={() => setPreferredPeriod(period)}
                       className={`py-2.5 px-3 rounded-md text-xs font-medium border transition-colors min-h-[40px] ${
                         preferredPeriod === period
-                          ? 'bg-[#14302B] text-[#FBF7F3] border-[#14302B]'
-                          : 'bg-white text-[#14302B] border-[#14302B]/20 hover:border-[#14302B]/45'
+                          ? 'bg-[#241A1D] text-[#FFF9FB] border-[#241A1D]'
+                          : 'bg-white text-[#241A1D] border-[#C27E63]/28 hover:border-[#C27E63]/60'
                       }`}
                     >
                       {period}
@@ -267,7 +267,7 @@ export function EvaluationModal({
               <div>
                 <label
                   htmlFor="eval-message"
-                  className="block text-sm font-medium text-[#14302B] mb-1.5"
+                  className="block text-sm font-medium text-[#241A1D] mb-1.5"
                 >
                   Mensagem opcional
                 </label>
@@ -278,16 +278,16 @@ export function EvaluationModal({
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder="Dúvida inicial ou preferência de dia (não informe dados clínicos ou documentos neste campo)."
-                  className="w-full px-3.5 py-2.5 rounded-md bg-white border border-[#14302B]/20 text-sm text-[#14302B] placeholder:text-[#596C67]/60 focus:outline-none focus:ring-2 focus:ring-[#14302B]"
+                  className="w-full px-3.5 py-2.5 rounded-md bg-white border border-[#C27E63]/30 text-sm text-[#241A1D] placeholder:text-[#6E565E]/60 focus:outline-none focus:ring-2 focus:ring-[#241A1D]"
                 />
               </div>
 
-              <label className="flex items-start gap-2.5 text-xs text-[#596C67] leading-relaxed cursor-pointer">
+              <label className="flex items-start gap-2.5 text-xs text-[#6E565E] leading-relaxed cursor-pointer">
                 <input
                   type="checkbox"
                   checked={lgpdConsent}
                   onChange={(e) => setLgpdConsent(e.target.checked)}
-                  className="mt-0.5 h-4 w-4 rounded border-[#14302B]/30 text-[#14302B] focus:ring-[#14302B]"
+                  className="mt-0.5 h-4 w-4 rounded border-[#C27E63]/40 text-[#241A1D] focus:ring-[#241A1D]"
                 />
                 <span>
                   Concordo com o envio destes dados de contato para atendimento
@@ -298,7 +298,7 @@ export function EvaluationModal({
                       onClose();
                       onNavigatePrivacy();
                     }}
-                    className="underline text-[#14302B] hover:text-[#1D433C]"
+                    className="underline text-[#241A1D] hover:text-[#38282D]"
                   >
                     aviso de privacidade e LGPD
                   </button>
@@ -310,9 +310,9 @@ export function EvaluationModal({
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-5 rounded-md bg-[#14302B] text-[#FBF7F3] text-sm font-medium hover:bg-[#1D433C] disabled:opacity-60 transition-colors min-h-[48px]"
+                  className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-5 rounded-md bg-[#241A1D] text-[#FFF9FB] text-sm font-medium hover:bg-[#38282D] disabled:opacity-60 transition-colors min-h-[48px]"
                 >
-                  <ShieldCheck className="w-4 h-4 text-[#C9E8D7]" />
+                  <ShieldCheck className="w-4 h-4 text-[#F7DCE4]" />
                   <span>
                     {submitting
                       ? 'Preparando atendimento...'

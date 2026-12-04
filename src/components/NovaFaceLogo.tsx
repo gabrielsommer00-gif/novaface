@@ -5,7 +5,8 @@ interface NovaFaceLogoProps {
   showWordmark?: boolean;
 }
 
-const OFFICIAL_LOGO_PATH = '/src/assets/images/novaface_logo_oficial.png';
+export const OFFICIAL_LOGO_PATH =
+  '/assets/aistudio/1c29a27056607b71d8b678056e3731a7ea2488893b063d0b5cf9b74f5cbab16d__1__ca3c6630.png';
 
 export function NovaFaceLogo({
   logoUrl,
@@ -13,28 +14,30 @@ export function NovaFaceLogo({
   variant = 'default',
   showWordmark = true,
 }: NovaFaceLogoProps) {
-  const activeLogoUrl =
-    logoUrl && !logoUrl.includes('logo-circular-transparente')
-      ? logoUrl
-      : OFFICIAL_LOGO_PATH;
+  const isLegacyLogo =
+    !logoUrl ||
+    logoUrl.includes('logo-circular-transparente') ||
+    logoUrl.includes('novaface_logo_oficial');
+
+  const activeLogoUrl = isLegacyLogo ? OFFICIAL_LOGO_PATH : logoUrl;
 
   const dims =
     size === 'sm'
-      ? 'h-11 sm:h-12 aspect-[9/10]'
+      ? 'h-11 w-11 sm:h-12 sm:w-12 rounded-xl'
       : size === 'lg'
-        ? 'h-20 sm:h-24 aspect-[9/10]'
+        ? 'h-20 w-20 sm:h-24 sm:w-24 rounded-2xl'
         : size === 'hero'
-          ? 'h-44 sm:h-52 md:h-60 aspect-[9/10]'
-          : 'h-14 aspect-[9/10]';
+          ? 'h-44 w-44 sm:h-52 sm:w-52 md:h-60 md:w-60 rounded-2xl'
+          : 'h-14 w-14 rounded-xl';
 
   const textClass =
-    variant === 'light' ? 'text-[#FBF7F3]' : 'text-[#14302B]';
+    variant === 'light' ? 'text-[#FFF9FB]' : 'text-[#241A1D]';
 
   const surfaceClass =
     variant === 'light'
       ? size === 'hero'
-        ? 'rounded-3xl bg-[#FBF7F3]/96 border border-[#C2A46D]/45 px-6 py-5 shadow-[0_14px_34px_-14px_rgba(0,0,0,0.32)]'
-        : 'rounded-xl bg-[#FBF7F3]/96 border border-[#C2A46D]/35 p-1.5 shadow-xs'
+        ? 'rounded-3xl bg-[#FFF9FB] border border-[#C27E63]/45 p-3 sm:p-4 shadow-[0_14px_34px_-14px_rgba(0,0,0,0.32)]'
+        : 'rounded-xl bg-[#FFF9FB] border border-[#C27E63]/35 p-1 shadow-xs'
       : '';
 
   const emblem = (
@@ -43,7 +46,9 @@ export function NovaFaceLogo({
         size === 'hero' ? 'nf-logo-glow' : ''
       }`}
     >
-      <span className={`relative block overflow-hidden ${dims}`}>
+      <span
+        className={`relative block overflow-hidden bg-white ring-1 ring-[#C27E63]/28 ${dims}`}
+      >
         <img
           src={activeLogoUrl}
           alt="NovaFace — Estética, Odontologia e Bem-Estar"
@@ -52,11 +57,7 @@ export function NovaFaceLogo({
         />
         <span
           aria-hidden="true"
-          className="nf-logo-sheen-mask pointer-events-none absolute inset-0"
-          style={{
-            maskImage: `url("${activeLogoUrl}")`,
-            WebkitMaskImage: `url("${activeLogoUrl}")`,
-          }}
+          className="nf-logo-sheen-layer pointer-events-none absolute inset-0"
         >
           <span className="nf-logo-sheen-band" />
         </span>

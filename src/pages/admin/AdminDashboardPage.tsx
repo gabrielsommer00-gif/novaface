@@ -410,22 +410,22 @@ export function AdminDashboardPage({
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#FBF7F3] flex items-center justify-center text-sm text-[#596C67]">
+      <div className="min-h-screen bg-[#FDF5F7] flex items-center justify-center text-sm text-[#6E565E]">
         Carregando NovaFace Gestão...
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-[#F7F5F2] text-[#14302B] flex flex-col lg:flex-row">
+    <div className="min-h-screen bg-[#FDF5F7] text-[#241A1D] flex flex-col lg:flex-row">
       {/* SIDEBAR DESKTOP */}
-      <aside className="hidden lg:flex lg:w-64 lg:flex-col bg-white border-r border-[#14302B]/10 shrink-0">
-        <div className="h-[68px] px-5 border-b border-[#14302B]/10 flex items-center">
+      <aside className="hidden lg:flex lg:w-64 lg:flex-col bg-white border-r border-[#241A1D]/10 shrink-0">
+        <div className="h-[68px] px-5 border-b border-[#241A1D]/10 flex items-center">
           <NovaFaceLogo logoUrl={settings?.logo_url || ''} size="sm" />
         </div>
 
         <div className="px-4 py-4">
-          <p className="px-2 text-[11px] uppercase tracking-widest text-[#596C67] font-medium">
+          <p className="px-2 text-[11px] uppercase tracking-widest text-[#6E565E] font-medium">
             NovaFace Gestão
           </p>
           <nav className="mt-3 space-y-1">
@@ -439,8 +439,8 @@ export function AdminDashboardPage({
                   onClick={() => setActiveTab(item.id)}
                   className={`w-full flex items-center justify-between px-3 py-2.5 rounded-md text-sm transition-colors ${
                     isActive
-                      ? 'bg-[#14302B] text-[#FBF7F3] font-medium'
-                      : 'text-[#596C67] hover:bg-[#14302B]/5 hover:text-[#14302B]'
+                      ? 'bg-[#241A1D] text-[#FFF9FB] font-medium'
+                      : 'text-[#6E565E] hover:bg-[#241A1D]/5 hover:text-[#241A1D]'
                   }`}
                 >
                   <span className="inline-flex items-center gap-2.5">
@@ -458,11 +458,11 @@ export function AdminDashboardPage({
           </nav>
         </div>
 
-        <div className="mt-auto p-4 border-t border-[#14302B]/10 space-y-2">
+        <div className="mt-auto p-4 border-t border-[#241A1D]/10 space-y-2">
           <button
             type="button"
             onClick={onExitToPublic}
-            className="w-full inline-flex items-center justify-center gap-2 px-3 py-2 rounded-md border border-[#14302B]/15 text-xs font-medium text-[#14302B] hover:bg-[#14302B]/5 transition-colors"
+            className="w-full inline-flex items-center justify-center gap-2 px-3 py-2 rounded-md border border-[#241A1D]/15 text-xs font-medium text-[#241A1D] hover:bg-[#241A1D]/5 transition-colors"
           >
             <ExternalLink className="w-3.5 h-3.5" />
             <span>Ver site público</span>
@@ -470,7 +470,7 @@ export function AdminDashboardPage({
           <button
             type="button"
             onClick={onLogout}
-            className="w-full inline-flex items-center justify-center gap-2 px-3 py-2 rounded-md text-xs font-medium text-[#596C67] hover:text-[#14302B] hover:bg-[#14302B]/5 transition-colors"
+            className="w-full inline-flex items-center justify-center gap-2 px-3 py-2 rounded-md text-xs font-medium text-[#6E565E] hover:text-[#241A1D] hover:bg-[#241A1D]/5 transition-colors"
           >
             <LogOut className="w-3.5 h-3.5" />
             <span>Encerrar sessão</span>
@@ -481,13 +481,13 @@ export function AdminDashboardPage({
       {/* MAIN COLUMN */}
       <div className="flex-1 flex flex-col min-w-0">
         {/* TOP HEADER */}
-        <header className="sticky top-0 z-30 h-[68px] bg-white border-b border-[#14302B]/10 px-4 sm:px-6 flex items-center justify-between gap-4">
+        <header className="sticky top-0 z-30 h-[68px] bg-white border-b border-[#241A1D]/10 px-4 sm:px-6 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <button
               type="button"
               onClick={() => setMobileMenuOpen((prev) => !prev)}
               aria-label="Menu administrativo"
-              className="lg:hidden w-10 h-10 inline-flex items-center justify-center rounded-md border border-[#14302B]/15 text-[#14302B]"
+              className="lg:hidden w-10 h-10 inline-flex items-center justify-center rounded-md border border-[#241A1D]/15 text-[#241A1D]"
             >
               {mobileMenuOpen ? (
                 <X className="w-5 h-5" />
@@ -496,10 +496,10 @@ export function AdminDashboardPage({
               )}
             </button>
             <div>
-              <p className="text-[11px] text-[#596C67]">
+              <p className="text-[11px] text-[#6E565E]">
                 NovaFace Gestão · São Caetano do Sul
               </p>
-              <h1 className="font-serif text-lg sm:text-xl text-[#14302B]">
+              <h1 className="font-serif text-lg sm:text-xl text-[#241A1D]">
                 {navItems.find((n) => n.id === activeTab)?.label}
               </h1>
             </div>
@@ -509,14 +509,14 @@ export function AdminDashboardPage({
             <button
               type="button"
               onClick={onExitToPublic}
-              className="px-3 py-1.5 rounded-md border border-[#14302B]/15 text-xs font-medium text-[#14302B] hover:bg-[#14302B]/5 transition-colors whitespace-nowrap"
+              className="px-3 py-1.5 rounded-md border border-[#241A1D]/15 text-xs font-medium text-[#241A1D] hover:bg-[#241A1D]/5 transition-colors whitespace-nowrap"
             >
               Site público
             </button>
             <button
               type="button"
               onClick={onLogout}
-              className="lg:hidden px-3 py-1.5 rounded-md text-xs font-medium text-[#596C67] hover:text-[#14302B]"
+              className="lg:hidden px-3 py-1.5 rounded-md text-xs font-medium text-[#6E565E] hover:text-[#241A1D]"
             >
               Sair
             </button>
@@ -525,7 +525,7 @@ export function AdminDashboardPage({
 
         {/* MOBILE DRAWER */}
         {mobileMenuOpen && (
-          <div className="lg:hidden bg-white border-b border-[#14302B]/10 px-4 py-3 space-y-1">
+          <div className="lg:hidden bg-white border-b border-[#241A1D]/10 px-4 py-3 space-y-1">
             {navItems.map((item) => {
               const Icon = item.icon;
               return (
@@ -538,8 +538,8 @@ export function AdminDashboardPage({
                   }}
                   className={`w-full flex items-center gap-2.5 px-3 py-2.5 rounded-md text-sm ${
                     activeTab === item.id
-                      ? 'bg-[#14302B] text-[#FBF7F3] font-medium'
-                      : 'text-[#596C67]'
+                      ? 'bg-[#241A1D] text-[#FFF9FB] font-medium'
+                      : 'text-[#6E565E]'
                   }`}
                 >
                   <Icon className="w-4 h-4" />
@@ -553,14 +553,14 @@ export function AdminDashboardPage({
         {/* CONTENT BODY */}
         <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-6xl w-full mx-auto space-y-6">
           {feedback && (
-            <div className="p-3.5 rounded-md bg-[#C9E8D7]/60 border border-[#14302B]/15 text-sm text-[#14302B]">
+            <div className="p-3.5 rounded-md bg-[#FBE3E9]/60 border border-[#241A1D]/15 text-sm text-[#241A1D]">
               {feedback}
             </div>
           )}
           {error && (
             <div
               role="alert"
-              className="p-3.5 rounded-md bg-[#E9D9D3] border border-[#14302B]/20 text-sm text-[#14302B]"
+              className="p-3.5 rounded-md bg-[#F5D6DF] border border-[#241A1D]/20 text-sm text-[#241A1D]"
             >
               {error}
             </div>
@@ -570,67 +570,67 @@ export function AdminDashboardPage({
           {activeTab === 'overview' && (
             <div className="space-y-8">
               <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-                <div className="p-5 rounded-xl bg-white border border-[#14302B]/10">
-                  <p className="text-xs text-[#596C67]">
+                <div className="p-5 rounded-xl bg-white border border-[#241A1D]/10">
+                  <p className="text-xs text-[#6E565E]">
                     Solicitações recebidas
                   </p>
-                  <p className="mt-2 font-serif text-3xl text-[#14302B] tabular-nums">
+                  <p className="mt-2 font-serif text-3xl text-[#241A1D] tabular-nums">
                     {requests.length}
                   </p>
-                  <p className="mt-1 text-xs text-[#596C67] tabular-nums">
+                  <p className="mt-1 text-xs text-[#6E565E] tabular-nums">
                     {pendingRequestsCount} em acompanhamento inicial
                   </p>
                 </div>
 
-                <div className="p-5 rounded-xl bg-white border border-[#14302B]/10">
-                  <p className="text-xs text-[#596C67]">
+                <div className="p-5 rounded-xl bg-white border border-[#241A1D]/10">
+                  <p className="text-xs text-[#6E565E]">
                     Procedimentos ativos
                   </p>
-                  <p className="mt-2 font-serif text-3xl text-[#14302B] tabular-nums">
+                  <p className="mt-2 font-serif text-3xl text-[#241A1D] tabular-nums">
                     {activeTreatmentsCount}
                   </p>
-                  <p className="mt-1 text-xs text-[#596C67] tabular-nums">
+                  <p className="mt-1 text-xs text-[#6E565E] tabular-nums">
                     de {treatments.length} cadastrados
                   </p>
                 </div>
 
-                <div className="p-5 rounded-xl bg-white border border-[#14302B]/10">
-                  <p className="text-xs text-[#596C67]">
+                <div className="p-5 rounded-xl bg-white border border-[#241A1D]/10">
+                  <p className="text-xs text-[#6E565E]">
                     Especialistas ativos
                   </p>
-                  <p className="mt-2 font-serif text-3xl text-[#14302B] tabular-nums">
+                  <p className="mt-2 font-serif text-3xl text-[#241A1D] tabular-nums">
                     {activeProfsCount}
                   </p>
-                  <p className="mt-1 text-xs text-[#596C67] tabular-nums">
+                  <p className="mt-1 text-xs text-[#6E565E] tabular-nums">
                     de {professionals.length} cadastrados
                   </p>
                 </div>
 
-                <div className="p-5 rounded-xl bg-white border border-[#14302B]/10">
-                  <p className="text-xs text-[#596C67]">Itens na galeria</p>
-                  <p className="mt-2 font-serif text-3xl text-[#14302B] tabular-nums">
+                <div className="p-5 rounded-xl bg-white border border-[#241A1D]/10">
+                  <p className="text-xs text-[#6E565E]">Itens na galeria</p>
+                  <p className="mt-2 font-serif text-3xl text-[#241A1D] tabular-nums">
                     {gallery.length}
                   </p>
-                  <p className="mt-1 text-xs text-[#596C67]">
+                  <p className="mt-1 text-xs text-[#6E565E]">
                     Sem imagem de banner externo
                   </p>
                 </div>
               </div>
 
-              <div className="p-6 rounded-xl bg-white border border-[#14302B]/10 space-y-4">
-                <h2 className="font-serif text-xl text-[#14302B]">
+              <div className="p-6 rounded-xl bg-white border border-[#241A1D]/10 space-y-4">
+                <h2 className="font-serif text-xl text-[#241A1D]">
                   Atalhos de Gestão
                 </h2>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
                   <button
                     type="button"
                     onClick={() => setActiveTab('treatments')}
-                    className="p-4 rounded-lg border border-[#14302B]/12 text-left hover:border-[#14302B]/35 transition-colors"
+                    className="p-4 rounded-lg border border-[#241A1D]/12 text-left hover:border-[#241A1D]/35 transition-colors"
                   >
-                    <p className="font-medium text-sm text-[#14302B]">
+                    <p className="font-medium text-sm text-[#241A1D]">
                       Gerenciar Procedimentos
                     </p>
-                    <p className="mt-1 text-xs text-[#596C67]">
+                    <p className="mt-1 text-xs text-[#6E565E]">
                       Ativar, destacar, trocar imagens ou vincular especialista.
                     </p>
                   </button>
@@ -638,12 +638,12 @@ export function AdminDashboardPage({
                   <button
                     type="button"
                     onClick={() => setActiveTab('before_after')}
-                    className="p-4 rounded-lg border border-[#14302B]/12 text-left hover:border-[#14302B]/35 transition-colors"
+                    className="p-4 rounded-lg border border-[#241A1D]/12 text-left hover:border-[#241A1D]/35 transition-colors"
                   >
-                    <p className="font-medium text-sm text-[#14302B]">
+                    <p className="font-medium text-sm text-[#241A1D]">
                       Gerenciar Antes e Depois
                     </p>
-                    <p className="mt-1 text-xs text-[#596C67] tabular-nums">
+                    <p className="mt-1 text-xs text-[#6E565E] tabular-nums">
                       {beforeAfterCases.filter((c) => c.is_active && c.is_authorized).length}{' '}
                       casos publicados com autorização.
                     </p>
@@ -652,12 +652,12 @@ export function AdminDashboardPage({
                   <button
                     type="button"
                     onClick={() => setActiveTab('gallery')}
-                    className="p-4 rounded-lg border border-[#14302B]/12 text-left hover:border-[#14302B]/35 transition-colors"
+                    className="p-4 rounded-lg border border-[#241A1D]/12 text-left hover:border-[#241A1D]/35 transition-colors"
                   >
-                    <p className="font-medium text-sm text-[#14302B]">
+                    <p className="font-medium text-sm text-[#241A1D]">
                       Atualizar Fotos do Espaço
                     </p>
-                    <p className="mt-1 text-xs text-[#596C67]">
+                    <p className="mt-1 text-xs text-[#6E565E]">
                       Substituir imagens da recepção, atendimento e espera.
                     </p>
                   </button>
@@ -665,54 +665,54 @@ export function AdminDashboardPage({
                   <button
                     type="button"
                     onClick={() => setActiveTab('institutional')}
-                    className="p-4 rounded-lg border border-[#14302B]/12 text-left hover:border-[#14302B]/35 transition-colors"
+                    className="p-4 rounded-lg border border-[#241A1D]/12 text-left hover:border-[#241A1D]/35 transition-colors"
                   >
-                    <p className="font-medium text-sm text-[#14302B]">
+                    <p className="font-medium text-sm text-[#241A1D]">
                       Textos e Contato da Unidade
                     </p>
-                    <p className="mt-1 text-xs text-[#596C67]">
+                    <p className="mt-1 text-xs text-[#6E565E]">
                       Atualizar endereço, WhatsApp, horários e política LGPD.
                     </p>
                   </button>
                 </div>
               </div>
 
-              <div className="p-6 rounded-xl bg-white border border-[#14302B]/10 space-y-4">
+              <div className="p-6 rounded-xl bg-white border border-[#241A1D]/10 space-y-4">
                 <div className="flex items-center justify-between">
-                  <h2 className="font-serif text-xl text-[#14302B]">
+                  <h2 className="font-serif text-xl text-[#241A1D]">
                     Solicitações Recentes
                   </h2>
                   <button
                     type="button"
                     onClick={() => setActiveTab('requests')}
-                    className="text-xs font-medium text-[#14302B] hover:underline"
+                    className="text-xs font-medium text-[#241A1D] hover:underline"
                   >
                     Ver todas
                   </button>
                 </div>
 
                 {requests.length === 0 ? (
-                  <p className="text-sm text-[#596C67]">
+                  <p className="text-sm text-[#6E565E]">
                     Nenhuma solicitação registrada até o momento. Os contatos
                     enviados pelo formulário público “Agendar Minha Avaliação”
                     aparecerão aqui automaticamente.
                   </p>
                 ) : (
-                  <div className="divide-y divide-[#14302B]/8">
+                  <div className="divide-y divide-[#241A1D]/8">
                     {requests.slice(0, 5).map((req) => (
                       <div
                         key={req.id}
                         className="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-sm"
                       >
                         <div>
-                          <p className="font-medium text-[#14302B]">
+                          <p className="font-medium text-[#241A1D]">
                             {req.client_name}
                           </p>
-                          <p className="text-xs text-[#596C67]">
+                          <p className="text-xs text-[#6E565E]">
                             {req.procedure_name} · {req.preferred_period}
                           </p>
                         </div>
-                        <span className="text-xs text-[#596C67] tabular-nums">
+                        <span className="text-xs text-[#6E565E] tabular-nums">
                           {REQUEST_STATUS_LABELS[req.status]} ·{' '}
                           {new Date(req.created_at).toLocaleDateString('pt-BR')}
                         </span>
@@ -733,7 +733,7 @@ export function AdminDashboardPage({
                   value={treatmentSearch}
                   onChange={(e) => setTreatmentSearch(e.target.value)}
                   placeholder="Filtrar procedimentos por nome ou categoria..."
-                  className="w-full sm:w-80 px-3.5 py-2 rounded-md bg-white border border-[#14302B]/15 text-sm focus:outline-none focus:ring-2 focus:ring-[#14302B]"
+                  className="w-full sm:w-80 px-3.5 py-2 rounded-md bg-white border border-[#241A1D]/15 text-sm focus:outline-none focus:ring-2 focus:ring-[#241A1D]"
                 />
                 <button
                   type="button"
@@ -753,7 +753,7 @@ export function AdminDashboardPage({
                       status: 'available',
                     })
                   }
-                  className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md bg-[#14302B] text-[#FBF7F3] text-xs font-medium hover:bg-[#1D433C] whitespace-nowrap"
+                  className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md bg-[#241A1D] text-[#FFF9FB] text-xs font-medium hover:bg-[#38282D] whitespace-nowrap"
                 >
                   <Plus className="w-4 h-4" />
                   <span>Novo Procedimento</span>
@@ -763,10 +763,10 @@ export function AdminDashboardPage({
               {editingTreatment && (
                 <form
                   onSubmit={handleSaveTreatment}
-                  className="p-6 rounded-xl bg-white border border-[#14302B]/20 space-y-4"
+                  className="p-6 rounded-xl bg-white border border-[#241A1D]/20 space-y-4"
                 >
-                  <div className="flex items-center justify-between border-b border-[#14302B]/10 pb-3">
-                    <h2 className="font-serif text-xl text-[#14302B]">
+                  <div className="flex items-center justify-between border-b border-[#241A1D]/10 pb-3">
+                    <h2 className="font-serif text-xl text-[#241A1D]">
                       {editingTreatment.id
                         ? `Editar: ${editingTreatment.name}`
                         : 'Cadastrar Novo Procedimento'}
@@ -774,7 +774,7 @@ export function AdminDashboardPage({
                     <button
                       type="button"
                       onClick={() => setEditingTreatment(null)}
-                      className="text-xs text-[#596C67] hover:text-[#14302B]"
+                      className="text-xs text-[#6E565E] hover:text-[#241A1D]"
                     >
                       Cancelar
                     </button>
@@ -782,7 +782,7 @@ export function AdminDashboardPage({
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-xs font-medium text-[#14302B] mb-1">
+                      <label className="block text-xs font-medium text-[#241A1D] mb-1">
                         Título do procedimento
                       </label>
                       <input
@@ -795,12 +795,12 @@ export function AdminDashboardPage({
                             name: e.target.value,
                           })
                         }
-                        className="w-full px-3 py-2 rounded-md border border-[#14302B]/20 text-sm"
+                        className="w-full px-3 py-2 rounded-md border border-[#241A1D]/20 text-sm"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-xs font-medium text-[#14302B] mb-1">
+                      <label className="block text-xs font-medium text-[#241A1D] mb-1">
                         Categoria
                       </label>
                       <select
@@ -811,7 +811,7 @@ export function AdminDashboardPage({
                             category: e.target.value as TreatmentCategory,
                           })
                         }
-                        className="w-full px-3 py-2 rounded-md border border-[#14302B]/20 text-sm bg-white"
+                        className="w-full px-3 py-2 rounded-md border border-[#241A1D]/20 text-sm bg-white"
                       >
                         {CATEGORIES.map((c) => (
                           <option key={c} value={c}>
@@ -822,7 +822,7 @@ export function AdminDashboardPage({
                     </div>
 
                     <div>
-                      <label className="block text-xs font-medium text-[#14302B] mb-1">
+                      <label className="block text-xs font-medium text-[#241A1D] mb-1">
                         Disponibilidade
                       </label>
                       <select
@@ -833,7 +833,7 @@ export function AdminDashboardPage({
                             status: e.target.value as TreatmentStatus,
                           })
                         }
-                        className="w-full px-3 py-2 rounded-md border border-[#14302B]/20 text-sm bg-white"
+                        className="w-full px-3 py-2 rounded-md border border-[#241A1D]/20 text-sm bg-white"
                       >
                         <option value="available">
                           Disponível para avaliação
@@ -846,7 +846,7 @@ export function AdminDashboardPage({
                     </div>
 
                     <div>
-                      <label className="block text-xs font-medium text-[#14302B] mb-1">
+                      <label className="block text-xs font-medium text-[#241A1D] mb-1">
                         Profissional responsável (quando confirmado)
                       </label>
                       <select
@@ -859,7 +859,7 @@ export function AdminDashboardPage({
                               : null,
                           })
                         }
-                        className="w-full px-3 py-2 rounded-md border border-[#14302B]/20 text-sm bg-white"
+                        className="w-full px-3 py-2 rounded-md border border-[#241A1D]/20 text-sm bg-white"
                       >
                         <option value="">Não vinculado</option>
                         {professionals.map((p) => (
@@ -872,7 +872,7 @@ export function AdminDashboardPage({
                   </div>
 
                   <div>
-                    <label className="block text-xs font-medium text-[#14302B] mb-1">
+                    <label className="block text-xs font-medium text-[#241A1D] mb-1">
                       Apresentação curta
                     </label>
                     <textarea
@@ -884,12 +884,12 @@ export function AdminDashboardPage({
                           short_description: e.target.value,
                         })
                       }
-                      className="w-full px-3 py-2 rounded-md border border-[#14302B]/20 text-sm"
+                      className="w-full px-3 py-2 rounded-md border border-[#241A1D]/20 text-sm"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-medium text-[#14302B] mb-1">
+                    <label className="block text-xs font-medium text-[#241A1D] mb-1">
                       Informações aprovadas pela empresa
                     </label>
                     <textarea
@@ -901,12 +901,12 @@ export function AdminDashboardPage({
                           approved_info: e.target.value,
                         })
                       }
-                      className="w-full px-3 py-2 rounded-md border border-[#14302B]/20 text-sm"
+                      className="w-full px-3 py-2 rounded-md border border-[#241A1D]/20 text-sm"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-medium text-[#14302B] mb-1">
+                    <label className="block text-xs font-medium text-[#241A1D] mb-1">
                       Orientação para solicitar avaliação
                     </label>
                     <input
@@ -918,11 +918,11 @@ export function AdminDashboardPage({
                           evaluation_guidance: e.target.value,
                         })
                       }
-                      className="w-full px-3 py-2 rounded-md border border-[#14302B]/20 text-sm"
+                      className="w-full px-3 py-2 rounded-md border border-[#241A1D]/20 text-sm"
                     />
                   </div>
 
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-start pt-2 border-t border-[#14302B]/10">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-start pt-2 border-t border-[#241A1D]/10">
                     <ImageUploadField
                       token={token}
                       label="Fotografia / Imagem do procedimento"
@@ -941,7 +941,7 @@ export function AdminDashboardPage({
                     />
 
                     <div>
-                      <label className="block text-xs font-medium text-[#14302B] mb-1">
+                      <label className="block text-xs font-medium text-[#241A1D] mb-1">
                         Classificação da imagem (LGPD / Transparência)
                       </label>
                       <select
@@ -952,7 +952,7 @@ export function AdminDashboardPage({
                             image_kind: e.target.value as ImageKind,
                           })
                         }
-                        className="w-full px-3 py-2 rounded-md border border-[#14302B]/20 text-sm bg-white"
+                        className="w-full px-3 py-2 rounded-md border border-[#241A1D]/20 text-sm bg-white"
                       >
                         <option value="none">
                           Sem fotografia (composição neutra)
@@ -965,7 +965,7 @@ export function AdminDashboardPage({
                         </option>
                       </select>
 
-                      <div className="mt-4 flex items-center gap-6 text-xs text-[#14302B]">
+                      <div className="mt-4 flex items-center gap-6 text-xs text-[#241A1D]">
                         <label className="inline-flex items-center gap-2 cursor-pointer">
                           <input
                             type="checkbox"
@@ -1001,13 +1001,13 @@ export function AdminDashboardPage({
                     <button
                       type="button"
                       onClick={() => setEditingTreatment(null)}
-                      className="px-4 py-2 rounded-md border border-[#14302B]/20 text-xs font-medium text-[#596C67]"
+                      className="px-4 py-2 rounded-md border border-[#241A1D]/20 text-xs font-medium text-[#6E565E]"
                     >
                       Cancelar
                     </button>
                     <button
                       type="submit"
-                      className="px-5 py-2 rounded-md bg-[#14302B] text-[#FBF7F3] text-xs font-medium hover:bg-[#1D433C]"
+                      className="px-5 py-2 rounded-md bg-[#241A1D] text-[#FFF9FB] text-xs font-medium hover:bg-[#38282D]"
                     >
                       Salvar Procedimento
                     </button>
@@ -1015,15 +1015,15 @@ export function AdminDashboardPage({
                 </form>
               )}
 
-              <div className="rounded-xl bg-white border border-[#14302B]/10 overflow-hidden">
-                <div className="divide-y divide-[#14302B]/8">
+              <div className="rounded-xl bg-white border border-[#241A1D]/10 overflow-hidden">
+                <div className="divide-y divide-[#241A1D]/8">
                   {filteredTreatments.map((t) => (
                     <div
                       key={t.id}
-                      className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-[#FBF7F3]/60 transition-colors"
+                      className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-[#FDF5F7]/60 transition-colors"
                     >
                       <div className="space-y-1 min-w-0">
-                        <div className="flex flex-wrap items-center gap-2 text-xs text-[#596C67]">
+                        <div className="flex flex-wrap items-center gap-2 text-xs text-[#6E565E]">
                           <span>{t.category}</span>
                           <span aria-hidden="true">·</span>
                           <span>
@@ -1032,7 +1032,7 @@ export function AdminDashboardPage({
                           {t.is_featured && (
                             <>
                               <span aria-hidden="true">·</span>
-                              <span className="text-[#14302B] font-medium">
+                              <span className="text-[#241A1D] font-medium">
                                 Destaque Home
                               </span>
                             </>
@@ -1044,7 +1044,7 @@ export function AdminDashboardPage({
                             </>
                           )}
                         </div>
-                        <p className="font-serif text-lg text-[#14302B] truncate">
+                        <p className="font-serif text-lg text-[#241A1D] truncate">
                           {t.name}
                         </p>
                       </div>
@@ -1060,7 +1060,7 @@ export function AdminDashboardPage({
                               notifySuccess('Visibilidade atualizada.');
                             })
                           }
-                          className="px-2.5 py-1.5 rounded-md border border-[#14302B]/15 text-xs text-[#596C67] hover:text-[#14302B]"
+                          className="px-2.5 py-1.5 rounded-md border border-[#241A1D]/15 text-xs text-[#6E565E] hover:text-[#241A1D]"
                         >
                           {t.is_active ? 'Desativar' : 'Ativar'}
                         </button>
@@ -1075,7 +1075,7 @@ export function AdminDashboardPage({
                               notifySuccess('Destaque atualizado.');
                             })
                           }
-                          className="px-2.5 py-1.5 rounded-md border border-[#14302B]/15 text-xs text-[#596C67] hover:text-[#14302B]"
+                          className="px-2.5 py-1.5 rounded-md border border-[#241A1D]/15 text-xs text-[#6E565E] hover:text-[#241A1D]"
                         >
                           {t.is_featured ? 'Remover destaque' : 'Destacar'}
                         </button>
@@ -1083,7 +1083,7 @@ export function AdminDashboardPage({
                         <button
                           type="button"
                           onClick={() => setEditingTreatment(t)}
-                          className="px-3 py-1.5 rounded-md bg-[#14302B] text-[#FBF7F3] text-xs font-medium"
+                          className="px-3 py-1.5 rounded-md bg-[#241A1D] text-[#FFF9FB] text-xs font-medium"
                         >
                           Editar
                         </button>
@@ -1092,7 +1092,7 @@ export function AdminDashboardPage({
                           type="button"
                           aria-label={`Excluir ${t.name}`}
                           onClick={() => handleDeleteTreatment(t.id)}
-                          className="p-1.5 rounded-md text-[#596C67] hover:text-red-700"
+                          className="p-1.5 rounded-md text-[#6E565E] hover:text-red-700"
                         >
                           <Trash2 className="w-4 h-4" />
                         </button>
@@ -1107,20 +1107,20 @@ export function AdminDashboardPage({
           {/* TAB 2B: GERENCIAR ANTES E DEPOIS */}
           {activeTab === 'before_after' && (
             <div className="space-y-6">
-              <div className="p-5 rounded-xl bg-[#F5EFE8] border border-[#14302B]/12 flex items-start gap-3">
-                <ShieldCheck className="w-5 h-5 text-[#14302B] shrink-0 mt-0.5" />
-                <div className="text-xs text-[#596C67] leading-relaxed">
-                  <p className="font-medium text-[#14302B]">
+              <div className="p-5 rounded-xl bg-[#FDF5F7] border border-[#241A1D]/12 flex items-start gap-3">
+                <ShieldCheck className="w-5 h-5 text-[#241A1D] shrink-0 mt-0.5" />
+                <div className="text-xs text-[#6E565E] leading-relaxed">
+                  <p className="font-medium text-[#241A1D]">
                     Controle de autenticidade e autorização de imagem
                   </p>
                   <p className="mt-1">
                     Publique exclusivamente fotografias reais fornecidas pela
                     clínica com termo de autorização confirmado. Apenas casos
                     marcados simultaneamente como{' '}
-                    <strong className="text-[#14302B]">
+                    <strong className="text-[#241A1D]">
                       Autorização confirmada
                     </strong>{' '}
-                    e <strong className="text-[#14302B]">Ativo</strong> aparecem
+                    e <strong className="text-[#241A1D]">Ativo</strong> aparecem
                     no visualizador público. Nunca misture pacientes diferentes
                     na mesma comparação.
                   </p>
@@ -1134,8 +1134,8 @@ export function AdminDashboardPage({
                     onClick={() => setBeforeAfterFilter('Todas')}
                     className={`px-3 py-1.5 rounded-md text-xs font-medium ${
                       beforeAfterFilter === 'Todas'
-                        ? 'bg-[#14302B] text-[#FBF7F3]'
-                        : 'bg-white border border-[#14302B]/15 text-[#596C67]'
+                        ? 'bg-[#241A1D] text-[#FFF9FB]'
+                        : 'bg-white border border-[#241A1D]/15 text-[#6E565E]'
                     }`}
                   >
                     Todas ({beforeAfterCases.length})
@@ -1151,8 +1151,8 @@ export function AdminDashboardPage({
                         onClick={() => setBeforeAfterFilter(cat)}
                         className={`px-3 py-1.5 rounded-md text-xs font-medium ${
                           beforeAfterFilter === cat
-                            ? 'bg-[#14302B] text-[#FBF7F3]'
-                            : 'bg-white border border-[#14302B]/15 text-[#596C67]'
+                            ? 'bg-[#241A1D] text-[#FFF9FB]'
+                            : 'bg-white border border-[#241A1D]/15 text-[#6E565E]'
                         }`}
                       >
                         {cat} ({count})
@@ -1178,7 +1178,7 @@ export function AdminDashboardPage({
                       is_active: true,
                     })
                   }
-                  className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md bg-[#14302B] text-[#FBF7F3] text-xs font-medium hover:bg-[#1D433C] whitespace-nowrap shrink-0"
+                  className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md bg-[#241A1D] text-[#FFF9FB] text-xs font-medium hover:bg-[#38282D] whitespace-nowrap shrink-0"
                 >
                   <Plus className="w-4 h-4" />
                   <span>Novo Caso Antes e Depois</span>
@@ -1188,10 +1188,10 @@ export function AdminDashboardPage({
               {editingBeforeAfter && (
                 <form
                   onSubmit={handleSaveBeforeAfter}
-                  className="p-6 rounded-xl bg-white border border-[#14302B]/20 space-y-5"
+                  className="p-6 rounded-xl bg-white border border-[#241A1D]/20 space-y-5"
                 >
-                  <div className="flex items-center justify-between border-b border-[#14302B]/10 pb-3">
-                    <h2 className="font-serif text-xl text-[#14302B]">
+                  <div className="flex items-center justify-between border-b border-[#241A1D]/10 pb-3">
+                    <h2 className="font-serif text-xl text-[#241A1D]">
                       {editingBeforeAfter.id
                         ? `Editar Caso: ${editingBeforeAfter.title}`
                         : 'Cadastrar Nova Comparação Antes e Depois'}
@@ -1199,7 +1199,7 @@ export function AdminDashboardPage({
                     <button
                       type="button"
                       onClick={() => setEditingBeforeAfter(null)}
-                      className="text-xs text-[#596C67] hover:text-[#14302B]"
+                      className="text-xs text-[#6E565E] hover:text-[#241A1D]"
                     >
                       Cancelar
                     </button>
@@ -1207,7 +1207,7 @@ export function AdminDashboardPage({
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-xs font-medium text-[#14302B] mb-1">
+                      <label className="block text-xs font-medium text-[#241A1D] mb-1">
                         Categoria do procedimento
                       </label>
                       <select
@@ -1220,7 +1220,7 @@ export function AdminDashboardPage({
                             category: e.target.value as BeforeAfterCategory,
                           })
                         }
-                        className="w-full px-3 py-2 rounded-md border border-[#14302B]/20 text-sm bg-white"
+                        className="w-full px-3 py-2 rounded-md border border-[#241A1D]/20 text-sm bg-white"
                       >
                         {BEFORE_AFTER_CATEGORIES.map((cat) => (
                           <option key={cat} value={cat}>
@@ -1231,7 +1231,7 @@ export function AdminDashboardPage({
                     </div>
 
                     <div>
-                      <label className="block text-xs font-medium text-[#14302B] mb-1">
+                      <label className="block text-xs font-medium text-[#241A1D] mb-1">
                         Identificação do caso (exibida ao público)
                       </label>
                       <input
@@ -1245,13 +1245,13 @@ export function AdminDashboardPage({
                           })
                         }
                         placeholder="Ex: Caso 01 — Contorno e naturalidade labial"
-                        className="w-full px-3 py-2 rounded-md border border-[#14302B]/20 text-sm"
+                        className="w-full px-3 py-2 rounded-md border border-[#241A1D]/20 text-sm"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label className="block text-xs font-medium text-[#14302B] mb-1">
+                    <label className="block text-xs font-medium text-[#241A1D] mb-1">
                       Legenda / descrição discreta
                     </label>
                     <textarea
@@ -1264,11 +1264,11 @@ export function AdminDashboardPage({
                         })
                       }
                       placeholder="Contexto aprovado do resultado (sem expor dados pessoais do paciente)."
-                      className="w-full px-3 py-2 rounded-md border border-[#14302B]/20 text-sm"
+                      className="w-full px-3 py-2 rounded-md border border-[#241A1D]/20 text-sm"
                     />
                   </div>
 
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2 border-t border-[#14302B]/10">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2 border-t border-[#241A1D]/10">
                     <ImageUploadField
                       token={token}
                       label="Fotografia do ANTES (imagem base)"
@@ -1298,8 +1298,8 @@ export function AdminDashboardPage({
 
                   {editingBeforeAfter.before_image_url &&
                     editingBeforeAfter.after_image_url && (
-                      <div className="p-4 rounded-xl bg-[#FBF7F3] border border-[#14302B]/10 space-y-3">
-                        <p className="text-xs font-medium text-[#14302B]">
+                      <div className="p-4 rounded-xl bg-[#FDF5F7] border border-[#241A1D]/10 space-y-3">
+                        <p className="text-xs font-medium text-[#241A1D]">
                           Pré-visualização interativa do controle deslizante
                         </p>
                         <div className="max-w-lg">
@@ -1312,8 +1312,8 @@ export function AdminDashboardPage({
                       </div>
                     )}
 
-                  <div className="p-4 rounded-xl bg-[#F5EFE8] border border-[#14302B]/12 space-y-3">
-                    <label className="inline-flex items-start gap-2.5 text-xs text-[#14302B] cursor-pointer">
+                  <div className="p-4 rounded-xl bg-[#FDF5F7] border border-[#241A1D]/12 space-y-3">
+                    <label className="inline-flex items-start gap-2.5 text-xs text-[#241A1D] cursor-pointer">
                       <input
                         type="checkbox"
                         checked={Boolean(editingBeforeAfter.is_authorized)}
@@ -1336,7 +1336,7 @@ export function AdminDashboardPage({
                     </label>
 
                     <div>
-                      <label className="block text-xs font-medium text-[#14302B] mb-1">
+                      <label className="block text-xs font-medium text-[#241A1D] mb-1">
                         Registro interno da autorização (uso administrativo, não
                         exibido no site)
                       </label>
@@ -1350,11 +1350,11 @@ export function AdminDashboardPage({
                           })
                         }
                         placeholder="Ex: Termo assinado em prontuário · arquivado na unidade"
-                        className="w-full px-3 py-2 rounded-md bg-white border border-[#14302B]/20 text-xs"
+                        className="w-full px-3 py-2 rounded-md bg-white border border-[#241A1D]/20 text-xs"
                       />
                     </div>
 
-                    <label className="inline-flex items-center gap-2 text-xs text-[#14302B] cursor-pointer">
+                    <label className="inline-flex items-center gap-2 text-xs text-[#241A1D] cursor-pointer">
                       <input
                         type="checkbox"
                         checked={editingBeforeAfter.is_active !== false}
@@ -1373,13 +1373,13 @@ export function AdminDashboardPage({
                     <button
                       type="button"
                       onClick={() => setEditingBeforeAfter(null)}
-                      className="px-4 py-2 rounded-md border border-[#14302B]/20 text-xs text-[#596C67]"
+                      className="px-4 py-2 rounded-md border border-[#241A1D]/20 text-xs text-[#6E565E]"
                     >
                       Cancelar
                     </button>
                     <button
                       type="submit"
-                      className="px-5 py-2 rounded-md bg-[#14302B] text-[#FBF7F3] text-xs font-medium hover:bg-[#1D433C]"
+                      className="px-5 py-2 rounded-md bg-[#241A1D] text-[#FFF9FB] text-xs font-medium hover:bg-[#38282D]"
                     >
                       Salvar Comparação
                     </button>
@@ -1392,11 +1392,11 @@ export function AdminDashboardPage({
                   beforeAfterFilter === 'Todas' ||
                   c.category === beforeAfterFilter
               ).length === 0 ? (
-                <div className="p-10 rounded-xl bg-white border border-[#14302B]/10 text-center space-y-2">
-                  <p className="font-serif text-xl text-[#14302B]">
+                <div className="p-10 rounded-xl bg-white border border-[#241A1D]/10 text-center space-y-2">
+                  <p className="font-serif text-xl text-[#241A1D]">
                     Nenhuma comparação cadastrada nesta seleção
                   </p>
-                  <p className="text-sm text-[#596C67]">
+                  <p className="text-sm text-[#6E565E]">
                     Enquanto não houver casos autorizados e ativos, o site
                     público exibirá a mensagem elegante: “Em breve, novos
                     resultados serão apresentados nesta categoria.”
@@ -1419,7 +1419,7 @@ export function AdminDashboardPage({
                       return (
                         <div
                           key={item.id}
-                          className="p-5 rounded-xl bg-white border border-[#14302B]/10 space-y-4"
+                          className="p-5 rounded-xl bg-white border border-[#241A1D]/10 space-y-4"
                         >
                           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                             <div className="flex items-center gap-4 min-w-0">
@@ -1428,18 +1428,18 @@ export function AdminDashboardPage({
                                   src={item.before_image_url}
                                   alt={`${item.title} Antes`}
                                   referrerPolicy="no-referrer"
-                                  className="w-16 h-16 rounded-md object-cover border border-[#14302B]/15"
+                                  className="w-16 h-16 rounded-md object-cover border border-[#241A1D]/15"
                                 />
                                 <img
                                   src={item.after_image_url}
                                   alt={`${item.title} Depois`}
                                   referrerPolicy="no-referrer"
-                                  className="w-16 h-16 rounded-md object-cover border border-[#14302B]/15"
+                                  className="w-16 h-16 rounded-md object-cover border border-[#241A1D]/15"
                                 />
                               </div>
 
                               <div className="min-w-0 space-y-1">
-                                <div className="flex flex-wrap items-center gap-2 text-xs text-[#596C67]">
+                                <div className="flex flex-wrap items-center gap-2 text-xs text-[#6E565E]">
                                   <span>{item.category}</span>
                                   <span aria-hidden="true">·</span>
                                   <span>
@@ -1454,11 +1454,11 @@ export function AdminDashboardPage({
                                     Ordem {globalIdx + 1}
                                   </span>
                                 </div>
-                                <h3 className="font-serif text-lg text-[#14302B] truncate">
+                                <h3 className="font-serif text-lg text-[#241A1D] truncate">
                                   {item.title}
                                 </h3>
                                 {item.caption && (
-                                  <p className="text-xs text-[#596C67] line-clamp-1">
+                                  <p className="text-xs text-[#6E565E] line-clamp-1">
                                     {item.caption}
                                   </p>
                                 )}
@@ -1473,7 +1473,7 @@ export function AdminDashboardPage({
                                 onClick={() =>
                                   handleMoveBeforeAfter(item.id, -1)
                                 }
-                                className="p-2 rounded-md border border-[#14302B]/15 text-[#596C67] disabled:opacity-30"
+                                className="p-2 rounded-md border border-[#241A1D]/15 text-[#6E565E] disabled:opacity-30"
                               >
                                 <ArrowUp className="w-3.5 h-3.5" />
                               </button>
@@ -1486,7 +1486,7 @@ export function AdminDashboardPage({
                                 onClick={() =>
                                   handleMoveBeforeAfter(item.id, 1)
                                 }
-                                className="p-2 rounded-md border border-[#14302B]/15 text-[#596C67] disabled:opacity-30"
+                                className="p-2 rounded-md border border-[#241A1D]/15 text-[#6E565E] disabled:opacity-30"
                               >
                                 <ArrowDown className="w-3.5 h-3.5" />
                               </button>
@@ -1498,7 +1498,7 @@ export function AdminDashboardPage({
                                     previewCaseId === item.id ? null : item.id
                                   )
                                 }
-                                className="px-2.5 py-1.5 rounded-md border border-[#14302B]/15 text-xs text-[#14302B]"
+                                className="px-2.5 py-1.5 rounded-md border border-[#241A1D]/15 text-xs text-[#241A1D]"
                               >
                                 {previewCaseId === item.id
                                   ? 'Fechar prévia'
@@ -1515,7 +1515,7 @@ export function AdminDashboardPage({
                                     notifySuccess('Exibição atualizada.');
                                   })
                                 }
-                                className="px-2.5 py-1.5 rounded-md border border-[#14302B]/15 text-xs text-[#596C67] hover:text-[#14302B]"
+                                className="px-2.5 py-1.5 rounded-md border border-[#241A1D]/15 text-xs text-[#6E565E] hover:text-[#241A1D]"
                               >
                                 {item.is_active ? 'Desativar' : 'Ativar'}
                               </button>
@@ -1523,7 +1523,7 @@ export function AdminDashboardPage({
                               <button
                                 type="button"
                                 onClick={() => setEditingBeforeAfter(item)}
-                                className="px-3 py-1.5 rounded-md bg-[#14302B] text-[#FBF7F3] text-xs font-medium"
+                                className="px-3 py-1.5 rounded-md bg-[#241A1D] text-[#FFF9FB] text-xs font-medium"
                               >
                                 Editar
                               </button>
@@ -1532,7 +1532,7 @@ export function AdminDashboardPage({
                                 type="button"
                                 aria-label={`Excluir ${item.title}`}
                                 onClick={() => handleDeleteBeforeAfter(item.id)}
-                                className="p-2 rounded-md text-[#596C67] hover:text-red-700"
+                                className="p-2 rounded-md text-[#6E565E] hover:text-red-700"
                               >
                                 <Trash2 className="w-4 h-4" />
                               </button>
@@ -1540,7 +1540,7 @@ export function AdminDashboardPage({
                           </div>
 
                           {previewCaseId === item.id && (
-                            <div className="pt-4 border-t border-[#14302B]/10 max-w-xl">
+                            <div className="pt-4 border-t border-[#241A1D]/10 max-w-xl">
                               <BeforeAfterSlider
                                 beforeImageUrl={item.before_image_url}
                                 afterImageUrl={item.after_image_url}
@@ -1573,7 +1573,7 @@ export function AdminDashboardPage({
                       is_active: true,
                     })
                   }
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-[#14302B] text-[#FBF7F3] text-xs font-medium"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-[#241A1D] text-[#FFF9FB] text-xs font-medium"
                 >
                   <Plus className="w-4 h-4" />
                   <span>Novo Especialista</span>
@@ -1583,10 +1583,10 @@ export function AdminDashboardPage({
               {editingProf && (
                 <form
                   onSubmit={handleSaveProf}
-                  className="p-6 rounded-xl bg-white border border-[#14302B]/20 space-y-4"
+                  className="p-6 rounded-xl bg-white border border-[#241A1D]/20 space-y-4"
                 >
-                  <div className="flex items-center justify-between border-b border-[#14302B]/10 pb-3">
-                    <h2 className="font-serif text-xl text-[#14302B]">
+                  <div className="flex items-center justify-between border-b border-[#241A1D]/10 pb-3">
+                    <h2 className="font-serif text-xl text-[#241A1D]">
                       {editingProf.id
                         ? `Editar: ${editingProf.name}`
                         : 'Cadastrar Especialista'}
@@ -1594,7 +1594,7 @@ export function AdminDashboardPage({
                     <button
                       type="button"
                       onClick={() => setEditingProf(null)}
-                      className="text-xs text-[#596C67]"
+                      className="text-xs text-[#6E565E]"
                     >
                       Cancelar
                     </button>
@@ -1612,7 +1612,7 @@ export function AdminDashboardPage({
                         onChange={(e) =>
                           setEditingProf({ ...editingProf, name: e.target.value })
                         }
-                        className="w-full px-3 py-2 rounded-md border border-[#14302B]/20 text-sm"
+                        className="w-full px-3 py-2 rounded-md border border-[#241A1D]/20 text-sm"
                       />
                     </div>
 
@@ -1630,7 +1630,7 @@ export function AdminDashboardPage({
                             role_title: e.target.value,
                           })
                         }
-                        className="w-full px-3 py-2 rounded-md border border-[#14302B]/20 text-sm"
+                        className="w-full px-3 py-2 rounded-md border border-[#241A1D]/20 text-sm"
                       />
                     </div>
 
@@ -1648,7 +1648,7 @@ export function AdminDashboardPage({
                           })
                         }
                         placeholder="Ex: CRO-SP 41554"
-                        className="w-full px-3 py-2 rounded-md border border-[#14302B]/20 text-sm"
+                        className="w-full px-3 py-2 rounded-md border border-[#241A1D]/20 text-sm"
                       />
                     </div>
 
@@ -1666,7 +1666,7 @@ export function AdminDashboardPage({
                             specialty_area: e.target.value,
                           })
                         }
-                        className="w-full px-3 py-2 rounded-md border border-[#14302B]/20 text-sm"
+                        className="w-full px-3 py-2 rounded-md border border-[#241A1D]/20 text-sm"
                       />
                     </div>
                   </div>
@@ -1681,7 +1681,7 @@ export function AdminDashboardPage({
                       onChange={(e) =>
                         setEditingProf({ ...editingProf, bio: e.target.value })
                       }
-                      className="w-full px-3 py-2 rounded-md border border-[#14302B]/20 text-sm"
+                      className="w-full px-3 py-2 rounded-md border border-[#241A1D]/20 text-sm"
                     />
                   </div>
 
@@ -1694,7 +1694,7 @@ export function AdminDashboardPage({
                     }
                   />
 
-                  <label className="inline-flex items-center gap-2 text-xs text-[#14302B]">
+                  <label className="inline-flex items-center gap-2 text-xs text-[#241A1D]">
                     <input
                       type="checkbox"
                       checked={editingProf.is_active !== false}
@@ -1712,13 +1712,13 @@ export function AdminDashboardPage({
                     <button
                       type="button"
                       onClick={() => setEditingProf(null)}
-                      className="px-4 py-2 rounded-md border border-[#14302B]/20 text-xs"
+                      className="px-4 py-2 rounded-md border border-[#241A1D]/20 text-xs"
                     >
                       Cancelar
                     </button>
                     <button
                       type="submit"
-                      className="px-5 py-2 rounded-md bg-[#14302B] text-[#FBF7F3] text-xs font-medium"
+                      className="px-5 py-2 rounded-md bg-[#241A1D] text-[#FFF9FB] text-xs font-medium"
                     >
                       Salvar Especialista
                     </button>
@@ -1730,27 +1730,27 @@ export function AdminDashboardPage({
                 {professionals.map((p) => (
                   <div
                     key={p.id}
-                    className="p-5 rounded-xl bg-white border border-[#14302B]/10 flex flex-col justify-between gap-4"
+                    className="p-5 rounded-xl bg-white border border-[#241A1D]/10 flex flex-col justify-between gap-4"
                   >
                     <div className="space-y-1.5">
-                      <p className="text-xs text-[#596C67]">
+                      <p className="text-xs text-[#6E565E]">
                         {p.role_title}
                         {p.registry ? ` · ${p.registry}` : ''} ·{' '}
                         {p.is_active ? 'Ativo' : 'Oculto'}
                       </p>
-                      <h3 className="font-serif text-xl text-[#14302B]">
+                      <h3 className="font-serif text-xl text-[#241A1D]">
                         {p.name}
                       </h3>
-                      <p className="text-xs text-[#C2A46D] font-medium">
+                      <p className="text-xs text-[#A6634B] font-medium">
                         {p.specialty_area}
                       </p>
-                      <p className="text-sm text-[#596C67]">{p.bio}</p>
+                      <p className="text-sm text-[#6E565E]">{p.bio}</p>
                     </div>
-                    <div className="flex items-center gap-2 pt-3 border-t border-[#14302B]/8">
+                    <div className="flex items-center gap-2 pt-3 border-t border-[#241A1D]/8">
                       <button
                         type="button"
                         onClick={() => setEditingProf(p)}
-                        className="px-3 py-1.5 rounded-md bg-[#14302B] text-[#FBF7F3] text-xs font-medium"
+                        className="px-3 py-1.5 rounded-md bg-[#241A1D] text-[#FFF9FB] text-xs font-medium"
                       >
                         Editar
                       </button>
@@ -1764,7 +1764,7 @@ export function AdminDashboardPage({
                             notifySuccess('Exibição pública atualizada.');
                           })
                         }
-                        className="px-3 py-1.5 rounded-md border border-[#14302B]/15 text-xs text-[#596C67]"
+                        className="px-3 py-1.5 rounded-md border border-[#241A1D]/15 text-xs text-[#6E565E]"
                       >
                         {p.is_active ? 'Ocultar' : 'Ativar'}
                       </button>
@@ -1779,7 +1779,7 @@ export function AdminDashboardPage({
           {activeTab === 'gallery' && (
             <div className="space-y-6">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <p className="text-xs text-[#596C67]">
+                <p className="text-xs text-[#6E565E]">
                   Gerencie as fotografias dos ambientes da unidade. Não utilize
                   imagens de banners promocionais externos.
                 </p>
@@ -1794,7 +1794,7 @@ export function AdminDashboardPage({
                       is_active: true,
                     })
                   }
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-[#14302B] text-[#FBF7F3] text-xs font-medium shrink-0"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-[#241A1D] text-[#FFF9FB] text-xs font-medium shrink-0"
                 >
                   <Plus className="w-4 h-4" />
                   <span>Adicionar Imagem</span>
@@ -1804,10 +1804,10 @@ export function AdminDashboardPage({
               {editingGallery && (
                 <form
                   onSubmit={handleSaveGallery}
-                  className="p-6 rounded-xl bg-white border border-[#14302B]/20 space-y-4"
+                  className="p-6 rounded-xl bg-white border border-[#241A1D]/20 space-y-4"
                 >
-                  <div className="flex items-center justify-between border-b border-[#14302B]/10 pb-3">
-                    <h2 className="font-serif text-xl text-[#14302B]">
+                  <div className="flex items-center justify-between border-b border-[#241A1D]/10 pb-3">
+                    <h2 className="font-serif text-xl text-[#241A1D]">
                       {editingGallery.id
                         ? `Editar: ${editingGallery.title}`
                         : 'Nova Imagem da Galeria'}
@@ -1815,7 +1815,7 @@ export function AdminDashboardPage({
                     <button
                       type="button"
                       onClick={() => setEditingGallery(null)}
-                      className="text-xs text-[#596C67]"
+                      className="text-xs text-[#6E565E]"
                     >
                       Cancelar
                     </button>
@@ -1836,7 +1836,7 @@ export function AdminDashboardPage({
                             title: e.target.value,
                           })
                         }
-                        className="w-full px-3 py-2 rounded-md border border-[#14302B]/20 text-sm"
+                        className="w-full px-3 py-2 rounded-md border border-[#241A1D]/20 text-sm"
                       />
                     </div>
 
@@ -1856,7 +1856,7 @@ export function AdminDashboardPage({
                               .value as MediaClassification,
                           })
                         }
-                        className="w-full px-3 py-2 rounded-md border border-[#14302B]/20 text-sm bg-white"
+                        className="w-full px-3 py-2 rounded-md border border-[#241A1D]/20 text-sm bg-white"
                       >
                         <option value="fotografia_autorizada">
                           Fotografia autorizada da unidade
@@ -1882,7 +1882,7 @@ export function AdminDashboardPage({
                           caption: e.target.value,
                         })
                       }
-                      className="w-full px-3 py-2 rounded-md border border-[#14302B]/20 text-sm"
+                      className="w-full px-3 py-2 rounded-md border border-[#241A1D]/20 text-sm"
                     />
                   </div>
 
@@ -1903,13 +1903,13 @@ export function AdminDashboardPage({
                     <button
                       type="button"
                       onClick={() => setEditingGallery(null)}
-                      className="px-4 py-2 rounded-md border border-[#14302B]/20 text-xs"
+                      className="px-4 py-2 rounded-md border border-[#241A1D]/20 text-xs"
                     >
                       Cancelar
                     </button>
                     <button
                       type="submit"
-                      className="px-5 py-2 rounded-md bg-[#14302B] text-[#FBF7F3] text-xs font-medium"
+                      className="px-5 py-2 rounded-md bg-[#241A1D] text-[#FFF9FB] text-xs font-medium"
                     >
                       Salvar na Galeria
                     </button>
@@ -1921,24 +1921,24 @@ export function AdminDashboardPage({
                 {gallery.map((item, idx) => (
                   <div
                     key={item.id}
-                    className="p-4 rounded-xl bg-white border border-[#14302B]/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                    className="p-4 rounded-xl bg-white border border-[#241A1D]/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
                   >
                     <div className="flex items-center gap-4 min-w-0">
                       <img
                         src={item.image_url}
                         alt={item.title}
                         referrerPolicy="no-referrer"
-                        className="w-24 h-18 rounded-md object-cover border border-[#14302B]/10 shrink-0"
+                        className="w-24 h-18 rounded-md object-cover border border-[#241A1D]/10 shrink-0"
                       />
                       <div className="min-w-0">
-                        <p className="text-xs text-[#596C67] tabular-nums">
+                        <p className="text-xs text-[#6E565E] tabular-nums">
                           Posição {idx + 1} ·{' '}
                           {item.is_active ? 'Visível' : 'Oculta'}
                         </p>
-                        <h3 className="font-serif text-lg text-[#14302B] truncate">
+                        <h3 className="font-serif text-lg text-[#241A1D] truncate">
                           {item.title}
                         </h3>
-                        <p className="text-xs text-[#596C67] line-clamp-2">
+                        <p className="text-xs text-[#6E565E] line-clamp-2">
                           {item.caption}
                         </p>
                       </div>
@@ -1950,7 +1950,7 @@ export function AdminDashboardPage({
                         aria-label="Mover para cima"
                         disabled={idx === 0}
                         onClick={() => handleMoveGallery(idx, -1)}
-                        className="p-2 rounded-md border border-[#14302B]/15 text-[#596C67] disabled:opacity-30"
+                        className="p-2 rounded-md border border-[#241A1D]/15 text-[#6E565E] disabled:opacity-30"
                       >
                         <ArrowUp className="w-3.5 h-3.5" />
                       </button>
@@ -1959,14 +1959,14 @@ export function AdminDashboardPage({
                         aria-label="Mover para baixo"
                         disabled={idx === gallery.length - 1}
                         onClick={() => handleMoveGallery(idx, 1)}
-                        className="p-2 rounded-md border border-[#14302B]/15 text-[#596C67] disabled:opacity-30"
+                        className="p-2 rounded-md border border-[#241A1D]/15 text-[#6E565E] disabled:opacity-30"
                       >
                         <ArrowDown className="w-3.5 h-3.5" />
                       </button>
                       <button
                         type="button"
                         onClick={() => setEditingGallery(item)}
-                        className="px-3 py-1.5 rounded-md bg-[#14302B] text-[#FBF7F3] text-xs font-medium"
+                        className="px-3 py-1.5 rounded-md bg-[#241A1D] text-[#FFF9FB] text-xs font-medium"
                       >
                         Editar
                       </button>
@@ -1974,7 +1974,7 @@ export function AdminDashboardPage({
                         type="button"
                         aria-label={`Excluir ${item.title}`}
                         onClick={() => handleDeleteGallery(item.id)}
-                        className="p-2 rounded-md text-[#596C67] hover:text-red-700"
+                        className="p-2 rounded-md text-[#6E565E] hover:text-red-700"
                       >
                         <Trash2 className="w-4 h-4" />
                       </button>
@@ -1989,7 +1989,7 @@ export function AdminDashboardPage({
           {activeTab === 'institutional' && settings && (
             <form
               onSubmit={handleSaveSettings}
-              className="p-6 rounded-xl bg-white border border-[#14302B]/10 space-y-6"
+              className="p-6 rounded-xl bg-white border border-[#241A1D]/10 space-y-6"
             >
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="md:col-span-2">
@@ -2002,7 +2002,7 @@ export function AdminDashboardPage({
                     onChange={(e) =>
                       setSettings({ ...settings, address: e.target.value })
                     }
-                    className="w-full px-3 py-2 rounded-md border border-[#14302B]/20 text-sm"
+                    className="w-full px-3 py-2 rounded-md border border-[#241A1D]/20 text-sm"
                   />
                 </div>
 
@@ -2016,7 +2016,7 @@ export function AdminDashboardPage({
                     onChange={(e) =>
                       setSettings({ ...settings, whatsapp: e.target.value })
                     }
-                    className="w-full px-3 py-2 rounded-md border border-[#14302B]/20 text-sm"
+                    className="w-full px-3 py-2 rounded-md border border-[#241A1D]/20 text-sm"
                   />
                 </div>
 
@@ -2030,7 +2030,7 @@ export function AdminDashboardPage({
                     onChange={(e) =>
                       setSettings({ ...settings, instagram: e.target.value })
                     }
-                    className="w-full px-3 py-2 rounded-md border border-[#14302B]/20 text-sm"
+                    className="w-full px-3 py-2 rounded-md border border-[#241A1D]/20 text-sm"
                   />
                 </div>
 
@@ -2047,7 +2047,7 @@ export function AdminDashboardPage({
                         attendance_info: e.target.value,
                       })
                     }
-                    className="w-full px-3 py-2 rounded-md border border-[#14302B]/20 text-sm"
+                    className="w-full px-3 py-2 rounded-md border border-[#241A1D]/20 text-sm"
                   />
                 </div>
 
@@ -2061,7 +2061,7 @@ export function AdminDashboardPage({
                     onChange={(e) =>
                       setSettings({ ...settings, hero_title: e.target.value })
                     }
-                    className="w-full px-3 py-2 rounded-md border border-[#14302B]/20 text-sm"
+                    className="w-full px-3 py-2 rounded-md border border-[#241A1D]/20 text-sm"
                   />
                 </div>
 
@@ -2075,7 +2075,7 @@ export function AdminDashboardPage({
                     onChange={(e) =>
                       setSettings({ ...settings, hero_subtitle: e.target.value })
                     }
-                    className="w-full px-3 py-2 rounded-md border border-[#14302B]/20 text-sm"
+                    className="w-full px-3 py-2 rounded-md border border-[#241A1D]/20 text-sm"
                   />
                 </div>
 
@@ -2107,7 +2107,7 @@ export function AdminDashboardPage({
                         about_philosophy: e.target.value,
                       })
                     }
-                    className="w-full px-3 py-2 rounded-md border border-[#14302B]/20 text-sm"
+                    className="w-full px-3 py-2 rounded-md border border-[#241A1D]/20 text-sm"
                   />
                 </div>
 
@@ -2121,7 +2121,7 @@ export function AdminDashboardPage({
                     onChange={(e) =>
                       setSettings({ ...settings, cta_title: e.target.value })
                     }
-                    className="w-full px-3 py-2 rounded-md border border-[#14302B]/20 text-sm"
+                    className="w-full px-3 py-2 rounded-md border border-[#241A1D]/20 text-sm"
                   />
                 </div>
 
@@ -2140,7 +2140,7 @@ export function AdminDashboardPage({
                         data_retention_days: Number(e.target.value) || 90,
                       })
                     }
-                    className="w-full px-3 py-2 rounded-md border border-[#14302B]/20 text-sm tabular-nums"
+                    className="w-full px-3 py-2 rounded-md border border-[#241A1D]/20 text-sm tabular-nums"
                   />
                 </div>
 
@@ -2157,7 +2157,7 @@ export function AdminDashboardPage({
                         privacy_policy_note: e.target.value,
                       })
                     }
-                    className="w-full px-3 py-2 rounded-md border border-[#14302B]/20 text-sm"
+                    className="w-full px-3 py-2 rounded-md border border-[#241A1D]/20 text-sm"
                   />
                 </div>
               </div>
@@ -2165,7 +2165,7 @@ export function AdminDashboardPage({
               <div className="flex justify-end">
                 <button
                   type="submit"
-                  className="px-6 py-2.5 rounded-md bg-[#14302B] text-[#FBF7F3] text-xs font-medium hover:bg-[#1D433C]"
+                  className="px-6 py-2.5 rounded-md bg-[#241A1D] text-[#FFF9FB] text-xs font-medium hover:bg-[#38282D]"
                 >
                   Salvar Configurações Institucionais
                 </button>
@@ -2177,7 +2177,7 @@ export function AdminDashboardPage({
           {activeTab === 'requests' && (
             <div className="space-y-4">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <p className="text-xs text-[#596C67]">
+                <p className="text-xs text-[#6E565E]">
                   Registros reais enviados pelo formulário “Agendar Minha
                   Avaliação”. Política de retenção:{' '}
                   <strong className="tabular-nums">
@@ -2190,7 +2190,7 @@ export function AdminDashboardPage({
                   <button
                     type="button"
                     onClick={handlePurgeExpired}
-                    className="px-3.5 py-2 rounded-md border border-[#14302B]/20 text-xs font-medium text-[#14302B] hover:bg-[#14302B]/5 shrink-0"
+                    className="px-3.5 py-2 rounded-md border border-[#241A1D]/20 text-xs font-medium text-[#241A1D] hover:bg-[#241A1D]/5 shrink-0"
                   >
                     Limpar concluídos expirados
                   </button>
@@ -2198,11 +2198,11 @@ export function AdminDashboardPage({
               </div>
 
               {requests.length === 0 ? (
-                <div className="p-10 rounded-xl bg-white border border-[#14302B]/10 text-center space-y-2">
-                  <p className="font-serif text-xl text-[#14302B]">
+                <div className="p-10 rounded-xl bg-white border border-[#241A1D]/10 text-center space-y-2">
+                  <p className="font-serif text-xl text-[#241A1D]">
                     Nenhuma solicitação recebida ainda
                   </p>
-                  <p className="text-sm text-[#596C67]">
+                  <p className="text-sm text-[#6E565E]">
                     Quando um visitante preencher o formulário de solicitação de
                     avaliação na área pública, o registro aparecerá aqui.
                   </p>
@@ -2212,23 +2212,23 @@ export function AdminDashboardPage({
                   {requests.map((req) => (
                     <div
                       key={req.id}
-                      className="p-5 rounded-xl bg-white border border-[#14302B]/10 space-y-4"
+                      className="p-5 rounded-xl bg-white border border-[#241A1D]/10 space-y-4"
                     >
                       <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
                         <div>
-                          <p className="text-xs text-[#596C67] tabular-nums">
+                          <p className="text-xs text-[#6E565E] tabular-nums">
                             Recebido em{' '}
                             {new Date(req.created_at).toLocaleString('pt-BR')} ·
                             Período: {req.preferred_period}
                           </p>
-                          <h3 className="mt-1 font-serif text-xl text-[#14302B]">
+                          <h3 className="mt-1 font-serif text-xl text-[#241A1D]">
                             {req.client_name}
                           </h3>
-                          <p className="text-sm text-[#14302B]/85">
+                          <p className="text-sm text-[#241A1D]/85">
                             Procedimento: {req.procedure_name}
                           </p>
                           {req.message && (
-                            <p className="mt-2 text-xs text-[#596C67] bg-[#FBF7F3] p-3 rounded-md border border-[#14302B]/8">
+                            <p className="mt-2 text-xs text-[#6E565E] bg-[#FDF5F7] p-3 rounded-md border border-[#241A1D]/8">
                               “{req.message}”
                             </p>
                           )}
@@ -2242,7 +2242,7 @@ export function AdminDashboardPage({
                               status: e.target.value as RequestStatus,
                             })
                           }
-                          className="px-3 py-2 rounded-md border border-[#14302B]/20 text-xs font-medium bg-white shrink-0"
+                          className="px-3 py-2 rounded-md border border-[#241A1D]/20 text-xs font-medium bg-white shrink-0"
                         >
                           <option value="novo">Novo</option>
                           <option value="em_contato">Em contato</option>
@@ -2251,7 +2251,7 @@ export function AdminDashboardPage({
                         </select>
                       </div>
 
-                      <div className="pt-3 border-t border-[#14302B]/8 flex flex-col sm:flex-row gap-2">
+                      <div className="pt-3 border-t border-[#241A1D]/8 flex flex-col sm:flex-row gap-2">
                         <input
                           type="text"
                           defaultValue={req.admin_notes}
@@ -2263,7 +2263,7 @@ export function AdminDashboardPage({
                               });
                             }
                           }}
-                          className="flex-1 px-3 py-2 rounded-md bg-[#FBF7F3] border border-[#14302B]/15 text-xs text-[#14302B]"
+                          className="flex-1 px-3 py-2 rounded-md bg-[#FDF5F7] border border-[#241A1D]/15 text-xs text-[#241A1D]"
                         />
                       </div>
                     </div>

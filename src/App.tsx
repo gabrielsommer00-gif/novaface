@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useState } from 'react';
-import { BotanicalLeavesBackdrop } from './components/BotanicalLeavesBackdrop.tsx';
 import { EvaluationModal } from './components/EvaluationModal.tsx';
 import { FloatingWhatsApp } from './components/FloatingWhatsApp.tsx';
+import { OFFICIAL_LOGO_PATH } from './components/NovaFaceLogo.tsx';
 import { PublicFooter } from './components/PublicFooter.tsx';
 import { PublicHeader } from './components/PublicHeader.tsx';
+import { SyringeBackdrop } from './components/SyringeBackdrop.tsx';
 import { fetchPublicBootstrap, verifyAdminToken } from './lib/api.ts';
 import { AboutPage } from './pages/AboutPage.tsx';
 import { ContactPage } from './pages/ContactPage.tsx';
@@ -147,9 +148,7 @@ export default function App() {
 
   // AREA 2: PAINEL ADMINISTRATIVO INDEPENDENTE
   if (pathname.startsWith('/admin')) {
-    const logoUrl =
-      publicData?.settings.logo_url ||
-      '/src/assets/images/novaface_logo_oficial.png';
+    const logoUrl = publicData?.settings.logo_url || OFFICIAL_LOGO_PATH;
 
     if (!adminToken) {
       return (
@@ -180,30 +179,30 @@ export default function App() {
   // LOADING / ERROR STATES FOR AREA 1
   if (loadingPublic || !publicData) {
     return (
-      <div className="min-h-screen bg-[#FBF7F3] flex flex-col items-center justify-center px-6 text-center space-y-3">
+      <div className="min-h-screen bg-[#FBE3E9] flex flex-col items-center justify-center px-6 text-center space-y-3">
         {loadError ? (
           <>
-            <p className="font-serif text-2xl text-[#14302B]">
+            <p className="font-serif text-2xl text-[#241A1D]">
               NovaFace Experience
             </p>
-            <p className="text-sm text-[#596C67]">{loadError}</p>
+            <p className="text-sm text-[#6E565E]">{loadError}</p>
             <button
               type="button"
               onClick={() => {
                 setLoadingPublic(true);
                 loadBootstrap();
               }}
-              className="px-4 py-2 rounded-md bg-[#14302B] text-[#FBF7F3] text-xs font-medium"
+              className="px-4 py-2 rounded-md bg-[#241A1D] text-[#FFF9FB] text-xs font-medium"
             >
               Tentar novamente
             </button>
           </>
         ) : (
           <div className="space-y-2">
-            <p className="font-serif text-2xl text-[#14302B]">
+            <p className="font-serif text-2xl text-[#241A1D]">
               NovaFace Experience
             </p>
-            <p className="text-xs tracking-[0.18em] uppercase text-[#596C67]">
+            <p className="text-xs tracking-[0.18em] uppercase text-[#6E565E]">
               Natural Beauty Technology
             </p>
           </div>
@@ -289,8 +288,8 @@ export default function App() {
   }
 
   return (
-    <div className="relative min-h-screen flex flex-col bg-[#FBF7F3] text-[#14302B] overflow-x-clip">
-      <BotanicalLeavesBackdrop />
+    <div className="relative min-h-screen flex flex-col bg-[#FBE3E9] text-[#241A1D] overflow-x-clip">
+      <SyringeBackdrop />
 
       <div className="relative z-[2] flex flex-col min-h-screen bg-transparent">
         <PublicHeader

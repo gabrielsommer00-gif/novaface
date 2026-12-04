@@ -11,15 +11,15 @@ interface TreatmentVisualProps {
 
 const CATEGORY_GRADIENTS: Record<string, string> = {
   'Estética Facial':
-    'from-[#FBF7F3] via-[#F5EFE8] to-[#C9E8D7]/40',
+    'from-[#FFF9FB] via-[#FDF5F7] to-[#F7DCE4]/75',
   'Estética Corporal':
-    'from-[#FBF7F3] via-[#E9D9D3]/45 to-[#F5EFE8]',
+    'from-[#FFF9FB] via-[#F5DCE4]/60 to-[#FDF5F7]',
   'Laser e Tecnologias':
-    'from-[#F5EFE8] via-[#FBF7F3] to-[#C9E8D7]/30',
+    'from-[#FDF5F7] via-[#FFF9FB] to-[#F7DCE4]/55',
   'Remoção e Cuidados':
-    'from-[#FBF7F3] via-[#F5EFE8] to-[#C2A46D]/18',
+    'from-[#FFF9FB] via-[#FDF5F7] to-[#C27E63]/16',
   Odontologia:
-    'from-[#FBF7F3] via-[#C9E8D7]/28 to-[#F5EFE8]',
+    'from-[#FFF9FB] via-[#F7DCE4]/50 to-[#FDF5F7]',
 };
 
 export function TreatmentVisual({
@@ -34,7 +34,7 @@ export function TreatmentVisual({
   if (imageUrl && !failed) {
     return (
       <div
-        className={`relative overflow-hidden bg-[#F5EFE8] ${aspectClass}`}
+        className={`relative overflow-hidden bg-[#FDF5F7] ${aspectClass}`}
       >
         <img
           src={imageUrl}
@@ -44,7 +44,7 @@ export function TreatmentVisual({
           onError={() => setFailed(true)}
           className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#14302B]/25 via-transparent to-transparent opacity-60 group-hover:opacity-40 transition-opacity duration-300 pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#241A1D]/25 via-transparent to-transparent opacity-60 group-hover:opacity-40 transition-opacity duration-300 pointer-events-none" />
         <span className="sr-only">
           {imageKind === 'authorized_photo'
             ? 'Fotografia autorizada'
@@ -56,11 +56,11 @@ export function TreatmentVisual({
 
   const bgGradient =
     CATEGORY_GRADIENTS[category] ||
-    'from-[#FBF7F3] via-[#F5EFE8] to-[#C9E8D7]/35';
+    'from-[#FFF9FB] via-[#FDF5F7] to-[#F7DCE4]/60';
 
   return (
     <div
-      className={`relative overflow-hidden bg-gradient-to-br ${bgGradient} border-b border-[#14302B]/8 flex flex-col justify-between p-6 ${aspectClass}`}
+      className={`relative overflow-hidden bg-gradient-to-br ${bgGradient} border-b border-[#C27E63]/15 flex flex-col justify-between p-6 ${aspectClass}`}
     >
       <svg
         aria-hidden="true"
@@ -72,7 +72,7 @@ export function TreatmentVisual({
           cx="198"
           cy="38"
           r="64"
-          stroke="#C2A46D"
+          stroke="#C27E63"
           strokeWidth="0.8"
           strokeOpacity="0.55"
         />
@@ -80,36 +80,36 @@ export function TreatmentVisual({
           cx="198"
           cy="38"
           r="42"
-          stroke="#14302B"
+          stroke="#241A1D"
           strokeWidth="0.55"
-          strokeOpacity="0.22"
+          strokeOpacity="0.2"
         />
         <path
           d="M28 158C45 128 72 115 95 128C72 146 46 155 28 158Z"
-          fill="#C9E8D7"
-          fillOpacity="0.45"
-          stroke="#14302B"
+          fill="#F7DCE4"
+          fillOpacity="0.55"
+          stroke="#241A1D"
           strokeOpacity="0.16"
           strokeWidth="0.7"
         />
         <path
           d="M-12 145 C 48 102, 112 148, 186 92"
-          stroke="#14302B"
+          stroke="#241A1D"
           strokeWidth="0.65"
-          strokeOpacity="0.18"
+          strokeOpacity="0.16"
         />
       </svg>
 
-      <div className="relative z-10 flex items-center justify-between text-xs text-[#596C67]">
+      <div className="relative z-10 flex items-center justify-between text-xs text-[#6E565E]">
         <span className="tracking-wide font-medium">{category}</span>
-        <span className="font-script text-lg text-[#C2A46D]">NovaFace</span>
+        <span className="font-script text-lg text-[#A6634B]">NovaFace</span>
       </div>
 
-      <div className="relative z-10 pt-4 border-t border-[#14302B]/12">
-        <p className="font-serif text-xl leading-snug text-[#14302B] line-clamp-2">
+      <div className="relative z-10 pt-4 border-t border-[#C27E63]/20">
+        <p className="font-serif text-xl leading-snug text-[#241A1D] line-clamp-2">
           {title}
         </p>
-        <p className="mt-1.5 text-xs text-[#596C67]">
+        <p className="mt-1.5 text-xs text-[#6E565E]">
           Planejamento individual na unidade
         </p>
       </div>
@@ -135,18 +135,18 @@ export function GalleryPhoto({
   if (failed || !src) {
     return (
       <div
-        className={`bg-[#F5EFE8] border border-[#14302B]/10 flex items-center justify-center p-6 text-center ${aspectClass} ${className}`}
+        className={`bg-[#FDF5F7] border border-[#C27E63]/20 flex items-center justify-center p-6 text-center ${aspectClass} ${className}`}
       >
         <div>
-          <p className="font-script text-2xl text-[#C2A46D]">NovaFace</p>
-          <p className="mt-1 text-sm font-serif text-[#14302B]">{alt}</p>
+          <p className="font-script text-2xl text-[#A6634B]">NovaFace</p>
+          <p className="mt-1 text-sm font-serif text-[#241A1D]">{alt}</p>
         </div>
       </div>
     );
   }
 
   return (
-    <div className={`overflow-hidden bg-[#F5EFE8] ${aspectClass} ${className}`}>
+    <div className={`overflow-hidden bg-[#FDF5F7] ${aspectClass} ${className}`}>
       <img
         src={src}
         alt={alt}

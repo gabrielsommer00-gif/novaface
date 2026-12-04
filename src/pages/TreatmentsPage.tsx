@@ -79,20 +79,20 @@ export function TreatmentsPage({
 
   return (
     <div>
-      <div className="py-12 sm:py-16 border-b border-[#14302B]/10">
+      <div className="py-12 sm:py-16 border-b border-[#C27E63]/16">
         <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
           <RevealBlock>
             <div className="max-w-2xl">
-              <p className="text-xs uppercase tracking-[0.2em] text-[#596C67] font-medium">
+              <p className="text-xs uppercase tracking-[0.2em] text-[#6E565E] font-medium">
                 Catálogo Oficial · Natural Beauty Technology
               </p>
               <TypewriterHeading
                 as="h1"
                 text="Conheça Nossos Tratamentos"
                 speedMs={30}
-                className="mt-2 font-serif text-3xl sm:text-5xl text-[#14302B] leading-tight"
+                className="mt-2 font-serif text-3xl sm:text-5xl text-[#241A1D] leading-tight"
               />
-              <p className="mt-4 text-base text-[#596C67] leading-relaxed">
+              <p className="mt-4 text-base text-[#6E565E] leading-relaxed">
                 Explore os procedimentos organizados por área de cuidado. Cada
                 atendimento é precedido de avaliação presencial individualizada
                 em São Caetano do Sul.
@@ -102,8 +102,8 @@ export function TreatmentsPage({
 
           {activeCategoryMeta && (
             <RevealBlock delay={0.05} className="mt-8">
-              <div className="rounded-2xl overflow-hidden border border-[#14302B]/12 bg-white/88 backdrop-blur-xs nf-depth-card grid grid-cols-1 md:grid-cols-12 items-stretch">
-                <div className="md:col-span-4 aspect-[16/10] md:aspect-auto bg-[#F5EFE8]">
+              <div className="rounded-2xl overflow-hidden border border-[#C27E63]/18 bg-white/92 backdrop-blur-xs nf-depth-card grid grid-cols-1 md:grid-cols-12 items-stretch">
+                <div className="md:col-span-4 aspect-[16/10] md:aspect-auto bg-[#FDF5F7]">
                   <img
                     src={activeCategoryMeta.imageUrl}
                     alt={activeCategoryMeta.category}
@@ -112,15 +112,15 @@ export function TreatmentsPage({
                   />
                 </div>
                 <div className="md:col-span-8 p-6 sm:p-8 flex flex-col justify-center gap-2">
-                  <p className="text-xs uppercase tracking-[0.18em] text-[#C2A46D] font-medium">
+                  <p className="text-xs uppercase tracking-[0.18em] text-[#A6634B] font-medium">
                     {activeCategoryMeta.index} · {activeCategoryMeta.accentLabel}
                   </p>
                   <TypewriterHeading
                     as="h2"
                     text={activeCategoryMeta.category}
-                    className="font-serif text-2xl sm:text-3xl text-[#14302B]"
+                    className="font-serif text-2xl sm:text-3xl text-[#241A1D]"
                   />
-                  <p className="text-sm sm:text-base text-[#596C67] leading-relaxed">
+                  <p className="text-sm sm:text-base text-[#6E565E] leading-relaxed">
                     {activeCategoryMeta.description}
                   </p>
                 </div>
@@ -129,7 +129,7 @@ export function TreatmentsPage({
           )}
 
           {/* Filtros e Busca */}
-          <div className="mt-8 pt-6 border-t border-[#14302B]/10 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div className="mt-8 pt-6 border-t border-[#C27E63]/16 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
             <div className="flex flex-wrap gap-2">
               {CATEGORIES.map((cat) => (
                 <button
@@ -138,8 +138,8 @@ export function TreatmentsPage({
                   onClick={() => setSelectedCategory(cat)}
                   className={`px-3.5 py-2 rounded-lg text-xs font-medium transition-all whitespace-nowrap min-h-[40px] ${
                     selectedCategory === cat
-                      ? 'bg-[#14302B] text-[#FBF7F3] shadow-sm'
-                      : 'bg-white/90 border border-[#14302B]/15 text-[#596C67] hover:text-[#14302B] hover:border-[#14302B]/35'
+                      ? 'bg-[#241A1D] text-[#FFF9FB] shadow-sm'
+                      : 'bg-white/92 border border-[#C27E63]/22 text-[#6E565E] hover:text-[#241A1D] hover:border-[#C27E63]/50'
                   }`}
                 >
                   {cat}
@@ -148,31 +148,31 @@ export function TreatmentsPage({
             </div>
 
             <div className="relative w-full lg:w-72 shrink-0">
-              <Search className="w-4 h-4 text-[#596C67] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <Search className="w-4 h-4 text-[#6E565E] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="search"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Buscar procedimento..."
                 aria-label="Buscar procedimento"
-                className="w-full pl-10 pr-4 py-2.5 rounded-lg bg-white/90 border border-[#14302B]/15 text-sm text-[#14302B] placeholder:text-[#596C67]/60 focus:outline-none focus:ring-2 focus:ring-[#14302B]"
+                className="w-full pl-10 pr-4 py-2.5 rounded-lg bg-white/92 border border-[#C27E63]/25 text-sm text-[#241A1D] placeholder:text-[#6E565E]/60 focus:outline-none focus:ring-2 focus:ring-[#241A1D]"
               />
             </div>
           </div>
 
-          <p className="mt-6 text-xs text-[#596C67] tabular-nums">
+          <p className="mt-6 text-xs text-[#6E565E] tabular-nums">
             Exibindo {filtered.length}{' '}
             {filtered.length === 1 ? 'procedimento' : 'procedimentos'}
           </p>
 
           {filtered.length === 0 ? (
-            <div className="mt-8 p-10 rounded-2xl border border-[#14302B]/12 bg-white/90 backdrop-blur-xs nf-depth-card text-center space-y-3">
+            <div className="mt-8 p-10 rounded-2xl border border-[#C27E63]/18 bg-white/92 backdrop-blur-xs nf-depth-card text-center space-y-3">
               <TypewriterHeading
                 as="h2"
                 text="Nenhum procedimento encontrado para essa busca."
-                className="font-serif text-xl text-[#14302B]"
+                className="font-serif text-xl text-[#241A1D]"
               />
-              <p className="text-sm text-[#596C67]">
+              <p className="text-sm text-[#6E565E]">
                 Limpe os filtros ou converse com nossa equipe pelo WhatsApp para
                 esclarecer dúvidas.
               </p>
@@ -182,7 +182,7 @@ export function TreatmentsPage({
                   setSelectedCategory('Todas');
                   setQuery('');
                 }}
-                className="mt-2 inline-flex items-center px-5 py-2.5 rounded-lg bg-[#14302B] text-[#FBF7F3] text-xs font-medium nf-btn-depth"
+                className="mt-2 inline-flex items-center px-5 py-2.5 rounded-lg bg-[#241A1D] text-[#FFF9FB] text-xs font-medium nf-btn-depth"
               >
                 Limpar filtros
               </button>
@@ -191,7 +191,7 @@ export function TreatmentsPage({
             <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {resolvedFiltered.map(({ treatment, displayImg }, idx) => (
                 <RevealBlock key={treatment.id} delay={Math.min(idx * 0.04, 0.24)}>
-                  <article className="group h-full flex flex-col rounded-2xl border border-[#14302B]/12 bg-white/90 backdrop-blur-xs overflow-hidden nf-depth-card">
+                  <article className="group h-full flex flex-col rounded-2xl border border-[#C27E63]/18 bg-white/94 backdrop-blur-xs overflow-hidden nf-depth-card">
                     <a
                       href={`/tratamentos/${treatment.slug}`}
                       onClick={(e) => {
@@ -210,7 +210,7 @@ export function TreatmentsPage({
 
                     <div className="p-6 flex flex-col flex-1 justify-between gap-4">
                       <div>
-                        <div className="flex items-center gap-2 text-xs text-[#596C67]">
+                        <div className="flex items-center gap-2 text-xs text-[#6E565E]">
                           <span>{treatment.category}</span>
                           <span aria-hidden="true">·</span>
                           <span>
@@ -222,7 +222,7 @@ export function TreatmentsPage({
                           </span>
                         </div>
 
-                        <h2 className="mt-2 font-serif text-xl text-[#14302B]">
+                        <h2 className="mt-2 font-serif text-xl text-[#241A1D]">
                           <a
                             href={`/tratamentos/${treatment.slug}`}
                             onClick={(e) => {
@@ -238,18 +238,18 @@ export function TreatmentsPage({
                           </a>
                         </h2>
 
-                        <p className="mt-2 text-sm text-[#596C67] leading-relaxed">
+                        <p className="mt-2 text-sm text-[#6E565E] leading-relaxed">
                           {treatment.short_description}
                         </p>
                       </div>
 
-                      <div className="pt-4 border-t border-[#14302B]/8 flex items-center justify-between gap-2">
+                      <div className="pt-4 border-t border-[#C27E63]/14 flex items-center justify-between gap-2">
                         <button
                           type="button"
                           onClick={() =>
                             onNavigate(`/tratamentos/${treatment.slug}`)
                           }
-                          className="inline-flex items-center gap-1.5 text-xs font-medium text-[#14302B] hover:underline underline-offset-4"
+                          className="inline-flex items-center gap-1.5 text-xs font-medium text-[#241A1D] hover:underline underline-offset-4"
                         >
                           <span>Detalhes do tratamento</span>
                           <ArrowRight className="w-3.5 h-3.5" />
@@ -259,7 +259,7 @@ export function TreatmentsPage({
                           <button
                             type="button"
                             onClick={() => onOpenEvaluation(treatment.name)}
-                            className="text-xs font-medium text-[#596C67] hover:text-[#14302B] transition-colors whitespace-nowrap"
+                            className="text-xs font-medium text-[#6E565E] hover:text-[#241A1D] transition-colors whitespace-nowrap"
                           >
                             Solicitar avaliação
                           </button>

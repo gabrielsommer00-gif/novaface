@@ -77,37 +77,37 @@ export function AdminAuthView({
   };
 
   return (
-    <div className="min-h-screen bg-[#FBF7F3] flex flex-col justify-center items-center px-4 py-12">
+    <div className="min-h-screen bg-[#FBE3E9] flex flex-col justify-center items-center px-4 py-12">
       <div className="w-full max-w-md space-y-6">
         <div className="flex items-center justify-between">
           <NovaFaceLogo logoUrl={logoUrl} size="sm" />
           <button
             type="button"
             onClick={onBackPublic}
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-[#596C67] hover:text-[#14302B] transition-colors"
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-[#6E565E] hover:text-[#241A1D] transition-colors"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Voltar ao site</span>
           </button>
         </div>
 
-        <div className="p-7 sm:p-8 rounded-xl bg-white border border-[#14302B]/12 shadow-xs space-y-6">
+        <div className="p-7 sm:p-8 rounded-xl bg-white border border-[#C27E63]/20 shadow-xs space-y-6">
           <div className="space-y-2">
-            <div className="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-[#596C67]">
+            <div className="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-[#6E565E]">
               {requiresSetup ? (
-                <ShieldCheck className="w-4 h-4 text-[#14302B]" />
+                <ShieldCheck className="w-4 h-4 text-[#241A1D]" />
               ) : (
-                <Lock className="w-4 h-4 text-[#14302B]" />
+                <Lock className="w-4 h-4 text-[#241A1D]" />
               )}
               <span>NovaFace Gestão</span>
             </div>
 
-            <h1 className="font-serif text-2xl sm:text-3xl text-[#14302B]">
+            <h1 className="font-serif text-2xl sm:text-3xl text-[#241A1D]">
               {requiresSetup
                 ? 'Configurar Acesso Administrativo'
                 : 'Acesso Administrativo'}
             </h1>
-            <p className="text-sm text-[#596C67] leading-relaxed">
+            <p className="text-sm text-[#6E565E] leading-relaxed">
               {requiresSetup
                 ? 'Primeiro acesso detectado. Defina a senha administrativa da unidade para proteger o painel de gestão.'
                 : 'Área restrita à equipe autorizada da NovaFace São Caetano do Sul.'}
@@ -115,7 +115,7 @@ export function AdminAuthView({
           </div>
 
           {loading ? (
-            <div className="py-8 text-center text-sm text-[#596C67]">
+            <div className="py-8 text-center text-sm text-[#6E565E]">
               Verificando credenciais...
             </div>
           ) : (
@@ -123,7 +123,7 @@ export function AdminAuthView({
               {error && (
                 <div
                   role="alert"
-                  className="p-3 rounded-md bg-[#E9D9D3]/60 border border-[#14302B]/20 text-xs text-[#14302B]"
+                  className="p-3 rounded-md bg-[#F5D6DF]/75 border border-[#C27E63]/35 text-xs text-[#241A1D]"
                 >
                   {error}
                 </div>
@@ -132,7 +132,7 @@ export function AdminAuthView({
               <div>
                 <label
                   htmlFor="admin-password"
-                  className="block text-xs font-medium text-[#14302B] mb-1.5"
+                  className="block text-xs font-medium text-[#241A1D] mb-1.5"
                 >
                   {requiresSetup ? 'Nova senha administrativa' : 'Senha'}
                 </label>
@@ -143,7 +143,7 @@ export function AdminAuthView({
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Mínimo 8 caracteres"
-                  className="w-full px-3.5 py-2.5 rounded-md bg-[#FBF7F3] border border-[#14302B]/20 text-sm text-[#14302B] focus:outline-none focus:ring-2 focus:ring-[#14302B]"
+                  className="w-full px-3.5 py-2.5 rounded-md bg-[#FDF5F7] border border-[#C27E63]/30 text-sm text-[#241A1D] focus:outline-none focus:ring-2 focus:ring-[#241A1D]"
                 />
               </div>
 
@@ -151,7 +151,7 @@ export function AdminAuthView({
                 <div>
                   <label
                     htmlFor="admin-password-confirm"
-                    className="block text-xs font-medium text-[#14302B] mb-1.5"
+                    className="block text-xs font-medium text-[#241A1D] mb-1.5"
                   >
                     Confirmar senha administrativa
                   </label>
@@ -162,7 +162,7 @@ export function AdminAuthView({
                     value={confirmPassword}
                     onChange={(e) => setConfirmPassword(e.target.value)}
                     placeholder="Repita a senha"
-                    className="w-full px-3.5 py-2.5 rounded-md bg-[#FBF7F3] border border-[#14302B]/20 text-sm text-[#14302B] focus:outline-none focus:ring-2 focus:ring-[#14302B]"
+                    className="w-full px-3.5 py-2.5 rounded-md bg-[#FDF5F7] border border-[#C27E63]/30 text-sm text-[#241A1D] focus:outline-none focus:ring-2 focus:ring-[#241A1D]"
                   />
                 </div>
               )}
@@ -170,7 +170,7 @@ export function AdminAuthView({
               <button
                 type="submit"
                 disabled={submitting}
-                className="w-full py-3 px-4 rounded-md bg-[#14302B] text-[#FBF7F3] text-sm font-medium hover:bg-[#1D433C] disabled:opacity-60 transition-colors min-h-[44px]"
+                className="w-full py-3 px-4 rounded-md bg-[#241A1D] text-[#FFF9FB] text-sm font-medium hover:bg-[#38282D] disabled:opacity-60 transition-colors min-h-[44px]"
               >
                 {submitting
                   ? 'Validando...'

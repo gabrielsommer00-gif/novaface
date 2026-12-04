@@ -12,29 +12,29 @@ export function PublicFooter({ settings, onNavigate }: PublicFooterProps) {
   const whatsappUrl = buildDirectWhatsAppUrl(settings.whatsapp_digits);
 
   return (
-    <footer className="bg-[#14302B] text-[#FBF7F3] border-t border-[#14302B]">
+    <footer className="bg-[#241A1D] text-[#FFF9FB] border-t border-[#C27E63]/25">
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6 py-14 sm:py-16">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-[#FBF7F3]/15">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-[#FFF9FB]/15">
           <div className="md:col-span-5 space-y-4">
             <NovaFaceLogo
               logoUrl={settings.logo_url}
               size="md"
               variant="light"
             />
-            <p className="text-sm text-[#C9E8D7] leading-relaxed max-w-sm">
+            <p className="text-sm text-[#F7DCE4] leading-relaxed max-w-sm">
               Estética facial, estética corporal, tecnologias a laser, saúde,
               bem-estar e odontologia estética em {settings.unit_label}.
             </p>
-            <p className="font-script text-2xl text-[#C2A46D]">
+            <p className="font-script text-2xl text-[#E8B49E]">
               Cuidado e naturalidade.
             </p>
           </div>
 
           <div className="md:col-span-3 space-y-3">
-            <h3 className="text-xs uppercase tracking-widest text-[#C9E8D7]/80 font-sans font-medium">
+            <h3 className="text-xs uppercase tracking-widest text-[#E8B49E] font-sans font-medium">
               Navegação
             </h3>
-            <ul className="space-y-2.5 text-sm text-[#FBF7F3]/85">
+            <ul className="space-y-2.5 text-sm text-[#FFF9FB]/85">
               {[
                 { label: 'Início', path: '/' },
                 { label: 'Tratamentos', path: '/tratamentos' },
@@ -50,7 +50,7 @@ export function PublicFooter({ settings, onNavigate }: PublicFooterProps) {
                       e.preventDefault();
                       onNavigate(link.path);
                     }}
-                    className="hover:text-[#C9E8D7] transition-colors"
+                    className="hover:text-[#FBE3E9] transition-colors"
                   >
                     {link.label}
                   </a>
@@ -60,13 +60,13 @@ export function PublicFooter({ settings, onNavigate }: PublicFooterProps) {
           </div>
 
           <div className="md:col-span-4 space-y-3">
-            <h3 className="text-xs uppercase tracking-widest text-[#C9E8D7]/80 font-sans font-medium">
+            <h3 className="text-xs uppercase tracking-widest text-[#E8B49E] font-sans font-medium">
               Unidade {settings.unit_label}
             </h3>
-            <p className="text-sm text-[#FBF7F3]/85 leading-relaxed">
+            <p className="text-sm text-[#FFF9FB]/85 leading-relaxed">
               {settings.address}
             </p>
-            <p className="text-xs text-[#C9E8D7]/85 leading-relaxed">
+            <p className="text-xs text-[#F7DCE4]/85 leading-relaxed">
               {settings.attendance_info}
             </p>
 
@@ -75,7 +75,7 @@ export function PublicFooter({ settings, onNavigate }: PublicFooterProps) {
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-md bg-[#25D366]/15 border border-[#25D366]/40 text-xs font-medium text-[#C9E8D7] hover:bg-[#25D366]/25 transition-colors whitespace-nowrap"
+                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-md bg-[#25D366]/15 border border-[#25D366]/40 text-xs font-medium text-[#F7DCE4] hover:bg-[#25D366]/25 transition-colors whitespace-nowrap"
               >
                 <MessageCircle className="w-3.5 h-3.5 text-[#25D366]" />
                 <span>{settings.whatsapp}</span>
@@ -85,7 +85,7 @@ export function PublicFooter({ settings, onNavigate }: PublicFooterProps) {
                 href={settings.instagram_url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-md border border-[#FBF7F3]/20 text-xs font-medium text-[#FBF7F3] hover:bg-[#FBF7F3]/10 transition-colors whitespace-nowrap"
+                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-md border border-[#FFF9FB]/20 text-xs font-medium text-[#FFF9FB] hover:bg-[#FFF9FB]/10 transition-colors whitespace-nowrap"
               >
                 <Instagram className="w-3.5 h-3.5" />
                 <span>{settings.instagram}</span>
@@ -95,7 +95,7 @@ export function PublicFooter({ settings, onNavigate }: PublicFooterProps) {
                 href={settings.maps_url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-md border border-[#FBF7F3]/20 text-xs font-medium text-[#FBF7F3] hover:bg-[#FBF7F3]/10 transition-colors whitespace-nowrap"
+                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-md border border-[#FFF9FB]/20 text-xs font-medium text-[#FFF9FB] hover:bg-[#FFF9FB]/10 transition-colors whitespace-nowrap"
               >
                 <MapPin className="w-3.5 h-3.5" />
                 <span>Google Maps</span>
@@ -105,7 +105,7 @@ export function PublicFooter({ settings, onNavigate }: PublicFooterProps) {
           </div>
         </div>
 
-        <div className="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#C9E8D7]/75">
+        <div className="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#F7DCE4]/75">
           <p>
             © {new Date().getFullYear()} NovaFace — {settings.unit_label}.
           </p>
@@ -116,7 +116,7 @@ export function PublicFooter({ settings, onNavigate }: PublicFooterProps) {
                 e.preventDefault();
                 onNavigate('/privacidade');
               }}
-              className="hover:text-[#FBF7F3] transition-colors"
+              className="hover:text-[#FFF9FB] transition-colors"
             >
               Privacidade e LGPD
             </a>
@@ -126,7 +126,7 @@ export function PublicFooter({ settings, onNavigate }: PublicFooterProps) {
                 e.preventDefault();
                 onNavigate('/admin');
               }}
-              className="hover:text-[#FBF7F3] transition-colors"
+              className="hover:text-[#FFF9FB] transition-colors"
             >
               NovaFace Gestão
             </a>

@@ -164,7 +164,7 @@ function seedInitialData(): void {
       'Converse com nossa equipe em São Caetano do Sul para receber informações aprovadas sobre os procedimentos e solicitar sua avaliação presencial.',
       'Os dados informados neste contato (nome, procedimento de interesse e melhor período para retorno) são utilizados exclusivamente para atendimento da sua solicitação via WhatsApp, em conformidade com a Lei Geral de Proteção de Dados (LGPD). Não solicitamos dados clínicos ou documentos neste formulário comercial.',
       90,
-      '/src/assets/images/novaface_logo_oficial.png',
+      '/assets/aistudio/1c29a27056607b71d8b678056e3731a7ea2488893b063d0b5cf9b74f5cbab16d__1__ca3c6630.png',
       '/src/assets/images/real_recepcao_ampla.jpg'
     );
   }
@@ -912,15 +912,19 @@ function migrateVisualAssetsCatalogComplete(): void {
     .prepare('SELECT logo_url FROM institutional_settings WHERE id = 1')
     .get() as { logo_url?: string } | undefined;
 
+  const officialLogoPath =
+    '/assets/aistudio/1c29a27056607b71d8b678056e3731a7ea2488893b063d0b5cf9b74f5cbab16d__1__ca3c6630.png';
+
   if (
     settingsRow &&
     (!settingsRow.logo_url ||
       settingsRow.logo_url.includes('logo-circular-transparente') ||
-      settingsRow.logo_url !== '/src/assets/images/novaface_logo_oficial.png')
+      settingsRow.logo_url.includes('novaface_logo_oficial') ||
+      settingsRow.logo_url !== officialLogoPath)
   ) {
     db.prepare(
       'UPDATE institutional_settings SET logo_url = ? WHERE id = 1'
-    ).run('/src/assets/images/novaface_logo_oficial.png');
+    ).run(officialLogoPath);
   }
 
   const updateExclusive = db.prepare(`

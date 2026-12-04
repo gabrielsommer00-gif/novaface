@@ -86,7 +86,7 @@ export function BeforeAfterSlider({
         onPointerCancel={handlePointerUp}
         onKeyDown={handleKeyDown}
         style={{ touchAction: 'pan-y' }}
-        className="relative w-full aspect-[4/3] sm:aspect-[16/10] rounded-2xl overflow-hidden select-none cursor-ew-resize bg-[#F5EFE8] border border-[#14302B]/15 nf-depth-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#14302B] focus-visible:ring-offset-2"
+        className="relative w-full aspect-[4/3] sm:aspect-[16/10] rounded-2xl overflow-hidden select-none cursor-ew-resize bg-[#FDF5F7] border border-[#C27E63]/25 nf-depth-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#241A1D] focus-visible:ring-offset-2"
       >
         {/* BASE IMAGE: ANTES */}
         <img
@@ -114,18 +114,18 @@ export function BeforeAfterSlider({
         </div>
 
         {/* SUBTLE TOP & BOTTOM CONTRAST SCRIM FOR TAG LEGIBILITY */}
-        <div className="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-[#14302B]/45 to-transparent pointer-events-none" />
-        <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#14302B]/35 to-transparent pointer-events-none" />
+        <div className="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-[#241A1D]/45 to-transparent pointer-events-none" />
+        <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#241A1D]/35 to-transparent pointer-events-none" />
 
         {/* ANTES | DEPOIS IDENTIFIERS */}
         <div className="absolute top-3.5 left-3.5 sm:top-4 sm:left-4 pointer-events-none">
-          <span className="inline-block px-3 py-1 rounded-md bg-[#14302B]/80 backdrop-blur-sm text-[#FBF7F3] text-[11px] font-semibold tracking-[0.16em] uppercase border border-[#FBF7F3]/20">
+          <span className="inline-block px-3 py-1 rounded-md bg-[#241A1D]/82 backdrop-blur-sm text-[#FFF9FB] text-[11px] font-semibold tracking-[0.16em] uppercase border border-[#FFF9FB]/20">
             Antes
           </span>
         </div>
 
         <div className="absolute top-3.5 right-3.5 sm:top-4 sm:right-4 pointer-events-none">
-          <span className="inline-block px-3 py-1 rounded-md bg-[#FBF7F3]/90 backdrop-blur-sm text-[#14302B] text-[11px] font-semibold tracking-[0.16em] uppercase border border-[#14302B]/15">
+          <span className="inline-block px-3 py-1 rounded-md bg-[#FFF9FB]/92 backdrop-blur-sm text-[#241A1D] text-[11px] font-semibold tracking-[0.16em] uppercase border border-[#C27E63]/30">
             Depois
           </span>
         </div>
@@ -136,10 +136,10 @@ export function BeforeAfterSlider({
           style={{ left: `${position}%` }}
           className="absolute inset-y-0 -translate-x-1/2 pointer-events-none flex flex-col items-center justify-center"
         >
-          <div className="w-[2px] h-full bg-[#FBF7F3] shadow-[0_0_12px_rgba(20,48,43,0.45)]" />
+          <div className="w-[2px] h-full bg-[#FFF9FB] shadow-[0_0_12px_rgba(36,26,29,0.45)]" />
           <div
-            className={`absolute top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-[#FBF7F3] text-[#14302B] border-2 border-[#C2A46D] shadow-[0_8px_20px_rgba(20,48,43,0.28)] flex items-center justify-center transition-transform duration-150 ${
-              isDragging ? 'scale-110 bg-[#C9E8D7]' : 'scale-100'
+            className={`absolute top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-[#FFF9FB] text-[#241A1D] border-2 border-[#C27E63] shadow-[0_8px_20px_rgba(36,26,29,0.28)] flex items-center justify-center transition-transform duration-150 ${
+              isDragging ? 'scale-110 bg-[#FBE3E9]' : 'scale-100'
             }`}
           >
             <MoveHorizontal className="w-5 h-5" />
@@ -148,7 +148,7 @@ export function BeforeAfterSlider({
 
         {/* INTERACTION HINT */}
         <div className="absolute bottom-3 left-1/2 -translate-x-1/2 pointer-events-none">
-          <span className="inline-block px-3 py-1 rounded-md bg-[#14302B]/65 backdrop-blur-sm text-[#FBF7F3]/95 text-[11px] whitespace-nowrap">
+          <span className="inline-block px-3 py-1 rounded-md bg-[#241A1D]/68 backdrop-blur-sm text-[#FFF9FB]/95 text-[11px] whitespace-nowrap">
             Arraste para comparar Antes | Depois
           </span>
         </div>

@@ -54,13 +54,13 @@ export function BeforeAfterSection({
   return (
     <section
       aria-label="Resultados autorizados — Antes e Depois"
-      className="relative py-16 sm:py-22 border-b border-[#14302B]/10 bg-[#F5EFE8]/28"
+      className="relative py-16 sm:py-22 border-b border-[#C27E63]/18 bg-[#FDF5F7]/65"
     >
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
         <RevealBlock>
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-[#14302B]/10">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-[#C27E63]/18">
             <div className="max-w-2xl">
-              <p className="text-xs uppercase tracking-[0.2em] text-[#596C67] font-medium">
+              <p className="text-xs uppercase tracking-[0.2em] text-[#6E565E] font-medium">
                 Resultados Reais Autorizados
               </p>
               <TypewriterHeading
@@ -70,9 +70,9 @@ export function BeforeAfterSection({
                     ? `Antes e Depois — ${lockedCategory}`
                     : 'Comparação Interativa Antes e Depois'
                 }
-                className="mt-2 font-serif text-3xl sm:text-4xl text-[#14302B]"
+                className="mt-2 font-serif text-3xl sm:text-4xl text-[#241A1D]"
               />
-              <p className="mt-3 text-sm sm:text-base text-[#596C67] leading-relaxed">
+              <p className="mt-3 text-sm sm:text-base text-[#6E565E] leading-relaxed">
                 Deslize o controle sobre a fotografia para observar cada
                 comparação publicada com autorização expressa pela unidade.
               </p>
@@ -82,7 +82,7 @@ export function BeforeAfterSection({
               <button
                 type="button"
                 onClick={() => onOpenEvaluation(selectedCategory)}
-                className="self-start lg:self-auto px-5 py-2.5 rounded-lg bg-[#14302B] text-[#FBF7F3] text-xs font-medium nf-btn-depth whitespace-nowrap shrink-0 min-h-[42px]"
+                className="self-start lg:self-auto px-5 py-2.5 rounded-lg bg-[#241A1D] text-[#FFF9FB] text-xs font-medium nf-btn-depth whitespace-nowrap shrink-0 min-h-[42px]"
               >
                 Solicitar avaliação em {selectedCategory}
               </button>
@@ -114,8 +114,8 @@ export function BeforeAfterSection({
                   }}
                   className={`px-3.5 py-2 rounded-lg text-xs font-medium transition-all duration-200 whitespace-nowrap shrink-0 min-h-[40px] ${
                     isSelected
-                      ? 'bg-[#14302B] text-[#FBF7F3] shadow-sm'
-                      : 'bg-white/85 border border-[#14302B]/12 text-[#596C67] hover:text-[#14302B] hover:border-[#14302B]/30'
+                      ? 'bg-[#241A1D] text-[#FFF9FB] shadow-sm'
+                      : 'bg-white/90 border border-[#C27E63]/22 text-[#6E565E] hover:text-[#241A1D] hover:border-[#C27E63]/45'
                   }`}
                 >
                   {category}
@@ -144,8 +144,8 @@ export function BeforeAfterSection({
                 </div>
 
                 <div className="lg:col-span-4 space-y-5">
-                  <div className="p-6 sm:p-7 rounded-2xl bg-white/88 backdrop-blur-sm border border-[#14302B]/12 nf-depth-card space-y-4">
-                    <div className="text-xs text-[#596C67] flex items-center justify-between gap-2">
+                  <div className="p-6 sm:p-7 rounded-2xl bg-white/92 backdrop-blur-sm border border-[#C27E63]/22 nf-depth-card space-y-4">
+                    <div className="text-xs text-[#6E565E] flex items-center justify-between gap-2">
                       <span>{activeCase.category}</span>
                       <span className="tabular-nums">
                         Caso {safeIndex + 1} de {categoryCases.length}
@@ -155,17 +155,17 @@ export function BeforeAfterSection({
                     <TypewriterHeading
                       as="h3"
                       text={activeCase.title}
-                      className="font-serif text-2xl text-[#14302B] leading-snug"
+                      className="font-serif text-2xl text-[#241A1D] leading-snug"
                     />
 
                     {activeCase.caption && (
-                      <p className="text-sm text-[#596C67] leading-relaxed">
+                      <p className="text-sm text-[#6E565E] leading-relaxed">
                         {activeCase.caption}
                       </p>
                     )}
 
-                    <div className="pt-3 border-t border-[#14302B]/10 flex items-start gap-2.5 text-xs text-[#596C67] leading-relaxed">
-                      <ShieldCheck className="w-4 h-4 text-[#14302B] shrink-0 mt-0.5" />
+                    <div className="pt-3 border-t border-[#C27E63]/16 flex items-start gap-2.5 text-xs text-[#6E565E] leading-relaxed">
+                      <ShieldCheck className="w-4 h-4 text-[#A6634B] shrink-0 mt-0.5" />
                       <span>
                         Fotografia real autorizada para publicação. Os resultados
                         podem variar conforme avaliação presencial e
@@ -174,7 +174,7 @@ export function BeforeAfterSection({
                     </div>
 
                     {categoryCases.length > 1 && (
-                      <div className="pt-3 border-t border-[#14302B]/10 flex items-center justify-between gap-2">
+                      <div className="pt-3 border-t border-[#C27E63]/16 flex items-center justify-between gap-2">
                         <button
                           type="button"
                           onClick={() =>
@@ -183,7 +183,7 @@ export function BeforeAfterSection({
                                 categoryCases.length
                             )
                           }
-                          className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-[#14302B]/15 text-xs font-medium text-[#14302B] hover:bg-[#14302B]/5 transition-colors min-h-[38px]"
+                          className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-[#C27E63]/25 text-xs font-medium text-[#241A1D] hover:bg-[#FBE3E9]/50 transition-colors min-h-[38px]"
                         >
                           <ChevronLeft className="w-4 h-4" />
                           <span>Anterior</span>
@@ -198,8 +198,8 @@ export function BeforeAfterSection({
                               onClick={() => setCaseIndex(idx)}
                               className={`h-2 rounded-full transition-all ${
                                 idx === safeIndex
-                                  ? 'w-6 bg-[#14302B]'
-                                  : 'w-2 bg-[#14302B]/25 hover:bg-[#14302B]/45'
+                                  ? 'w-6 bg-[#241A1D]'
+                                  : 'w-2 bg-[#241A1D]/25 hover:bg-[#241A1D]/45'
                               }`}
                             />
                           ))}
@@ -210,7 +210,7 @@ export function BeforeAfterSection({
                           onClick={() =>
                             setCaseIndex((safeIndex + 1) % categoryCases.length)
                           }
-                          className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-[#14302B]/15 text-xs font-medium text-[#14302B] hover:bg-[#14302B]/5 transition-colors min-h-[38px]"
+                          className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-[#C27E63]/25 text-xs font-medium text-[#241A1D] hover:bg-[#FBE3E9]/50 transition-colors min-h-[38px]"
                         >
                           <span>Próximo</span>
                           <ChevronRight className="w-4 h-4" />
@@ -223,20 +223,20 @@ export function BeforeAfterSection({
             </RevealBlock>
           ) : (
             <RevealBlock delay={0.05}>
-              <div className="relative overflow-hidden rounded-2xl border border-[#14302B]/12 bg-white/84 backdrop-blur-sm p-8 sm:p-12 nf-depth-card">
+              <div className="relative overflow-hidden rounded-2xl border border-[#C27E63]/22 bg-white/90 backdrop-blur-sm p-8 sm:p-12 nf-depth-card">
                 <div className="max-w-2xl mx-auto text-center space-y-4">
-                  <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-[#C9E8D7]/45 border border-[#C2A46D]/40 text-[#14302B] mx-auto">
+                  <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-[#FBE3E9]/70 border border-[#C27E63]/40 text-[#241A1D] mx-auto">
                     <ShieldCheck className="w-5 h-5" />
                   </div>
-                  <p className="text-xs uppercase tracking-[0.18em] text-[#596C67]">
+                  <p className="text-xs uppercase tracking-[0.18em] text-[#6E565E]">
                     {selectedCategory}
                   </p>
                   <TypewriterHeading
                     as="h3"
                     text="Em breve, novos resultados serão apresentados nesta categoria."
-                    className="font-serif text-2xl sm:text-3xl text-[#14302B] leading-snug"
+                    className="font-serif text-2xl sm:text-3xl text-[#241A1D] leading-snug"
                   />
-                  <p className="text-sm text-[#596C67] leading-relaxed max-w-xl mx-auto">
+                  <p className="text-sm text-[#6E565E] leading-relaxed max-w-xl mx-auto">
                     Para preservar a ética e a autenticidade, a NovaFace publica
                     exclusivamente fotografias reais da unidade com autorização
                     expressa de imagem. Os resultados variam conforme avaliação

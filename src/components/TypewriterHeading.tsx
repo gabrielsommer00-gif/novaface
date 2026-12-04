@@ -111,7 +111,7 @@ export function TypewriterHeading({
       <span aria-hidden="true">
         <span>{typedText}</span>
         {showCursor && hasEntered && !done && (
-          <span className="inline-block w-[2px] h-[0.86em] bg-[#C2A46D] align-middle mx-[1px] rounded-full opacity-90" />
+          <span className="inline-block w-[2px] h-[0.86em] bg-[#C27E63] align-middle mx-[1px] rounded-full opacity-90" />
         )}
         {hiddenRemainder && (
           <span className="opacity-0 select-none pointer-events-none">

@@ -55,7 +55,7 @@ export function ImageUploadField({
 
   return (
     <div className="space-y-2">
-      <label className="block text-xs font-medium text-[#14302B]">
+      <label className="block text-xs font-medium text-[#241A1D]">
         {label}
       </label>
 
@@ -65,17 +65,17 @@ export function ImageUploadField({
             src={value}
             alt={label}
             referrerPolicy="no-referrer"
-            className="w-20 h-16 rounded-md object-cover border border-[#14302B]/15 bg-[#F5EFE8] shrink-0"
+            className="w-20 h-16 rounded-md object-cover border border-[#C27E63]/25 bg-[#FDF5F7] shrink-0"
           />
         ) : (
-          <div className="w-20 h-16 rounded-md border border-dashed border-[#14302B]/25 bg-[#F5EFE8] flex items-center justify-center text-[11px] text-[#596C67] shrink-0">
+          <div className="w-20 h-16 rounded-md border border-dashed border-[#C27E63]/35 bg-[#FDF5F7] flex items-center justify-center text-[11px] text-[#6E565E] shrink-0">
             Sem foto
           </div>
         )}
 
         <div className="flex-1 space-y-2">
           <div className="flex flex-wrap items-center gap-2">
-            <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-[#14302B]/20 bg-white text-xs font-medium text-[#14302B] hover:bg-[#14302B]/5 cursor-pointer transition-colors">
+            <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-[#C27E63]/30 bg-white text-xs font-medium text-[#241A1D] hover:bg-[#241A1D]/5 cursor-pointer transition-colors">
               <Upload className="w-3.5 h-3.5" />
               <span>{uploading ? 'Enviando...' : 'Enviar arquivo'}</span>
               <input
@@ -91,7 +91,7 @@ export function ImageUploadField({
               <button
                 type="button"
                 onClick={() => onChange(null)}
-                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md text-xs text-[#596C67] hover:text-[#14302B] hover:bg-[#14302B]/5 transition-colors"
+                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md text-xs text-[#6E565E] hover:text-[#241A1D] hover:bg-[#241A1D]/5 transition-colors"
               >
                 <Trash2 className="w-3.5 h-3.5" />
                 <span>Remover</span>
@@ -104,7 +104,7 @@ export function ImageUploadField({
             value={value || ''}
             onChange={(e) => onChange(e.target.value.trim() || null)}
             placeholder="Ou informe o caminho/URL da imagem"
-            className="w-full px-3 py-1.5 rounded-md bg-white border border-[#14302B]/15 text-xs text-[#14302B] focus:outline-none focus:ring-2 focus:ring-[#14302B]"
+            className="w-full px-3 py-1.5 rounded-md bg-white border border-[#C27E63]/25 text-xs text-[#241A1D] focus:outline-none focus:ring-2 focus:ring-[#241A1D]"
           />
         </div>
       </div>

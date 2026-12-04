@@ -26,7 +26,8 @@ export const STATIC_PUBLIC_BOOTSTRAP: PublicBootstrapData = {
     privacy_policy_note:
       'Os dados informados neste contato (nome, procedimento de interesse e melhor período para retorno) são utilizados exclusivamente para atendimento da sua solicitação via WhatsApp, em conformidade com a Lei Geral de Proteção de Dados (LGPD). Não solicitamos dados clínicos ou documentos neste formulário comercial.',
     data_retention_days: 90,
-    logo_url: '/src/assets/images/novaface_logo_oficial.png',
+    logo_url:
+      '/assets/aistudio/1c29a27056607b71d8b678056e3731a7ea2488893b063d0b5cf9b74f5cbab16d__1__ca3c6630.png',
     hero_image_url: '/src/assets/images/real_recepcao_ampla.jpg',
   },
   professionals: [

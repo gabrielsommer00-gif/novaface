@@ -36,22 +36,22 @@ export function TreatmentDetailPage({
   if (!treatment) {
     return (
       <div className="py-20 px-4 sm:px-6 mx-auto max-w-[900px] text-center space-y-4">
-        <p className="text-xs uppercase tracking-[0.2em] text-[#596C67]">
+        <p className="text-xs uppercase tracking-[0.2em] text-[#6E565E]">
           Catálogo NovaFace
         </p>
         <TypewriterHeading
           as="h1"
           text="Tratamento não encontrado"
-          className="font-serif text-3xl text-[#14302B]"
+          className="font-serif text-3xl text-[#241A1D]"
         />
-        <p className="text-sm text-[#596C67]">
+        <p className="text-sm text-[#6E565E]">
           Este procedimento pode ter sido atualizado ou estar temporariamente
           desativado pela administração.
         </p>
         <button
           type="button"
           onClick={() => onNavigate('/tratamentos')}
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#14302B] text-[#FBF7F3] text-sm font-medium nf-btn-depth"
+          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#241A1D] text-[#FFF9FB] text-sm font-medium nf-btn-depth"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Voltar para Tratamentos</span>
@@ -73,12 +73,12 @@ export function TreatmentDetailPage({
 
   return (
     <div>
-      <div className="py-10 sm:py-16 border-b border-[#14302B]/10">
+      <div className="py-10 sm:py-16 border-b border-[#C27E63]/16">
         <div className="mx-auto max-w-[1050px] px-4 sm:px-6">
           <button
             type="button"
             onClick={() => onNavigate('/tratamentos')}
-            className="inline-flex items-center gap-2 text-xs font-medium text-[#596C67] hover:text-[#14302B] transition-colors"
+            className="inline-flex items-center gap-2 text-xs font-medium text-[#6E565E] hover:text-[#241A1D] transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Voltar para Conheça Nossos Tratamentos</span>
@@ -86,7 +86,7 @@ export function TreatmentDetailPage({
 
           <div className="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
             <ImageRevealFrame className="lg:col-span-5 space-y-3">
-              <div className="rounded-2xl overflow-hidden border border-[#14302B]/12 bg-white nf-depth-card">
+              <div className="rounded-2xl overflow-hidden border border-[#C27E63]/18 bg-white nf-depth-card">
                 <TreatmentVisual
                   title={treatment.name}
                   category={treatment.category}
@@ -95,7 +95,7 @@ export function TreatmentDetailPage({
                   aspectClass="aspect-[4/3]"
                 />
               </div>
-              <p className="text-xs text-[#596C67] italic">
+              <p className="text-xs text-[#6E565E] italic">
                 {treatment.image_url &&
                 treatment.image_kind === 'authorized_photo'
                   ? 'Fotografia autorizada pela unidade NovaFace.'
@@ -105,7 +105,7 @@ export function TreatmentDetailPage({
 
             <RevealBlock className="lg:col-span-7 space-y-6">
               <div>
-                <div className="flex flex-wrap items-center gap-2 text-xs text-[#596C67]">
+                <div className="flex flex-wrap items-center gap-2 text-xs text-[#6E565E]">
                   <span>{treatment.category}</span>
                   <span aria-hidden="true">·</span>
                   <span>
@@ -121,38 +121,38 @@ export function TreatmentDetailPage({
                   as="h1"
                   text={treatment.name}
                   speedMs={28}
-                  className="mt-2 font-serif text-3xl sm:text-4xl text-[#14302B] leading-tight"
+                  className="mt-2 font-serif text-3xl sm:text-4xl text-[#241A1D] leading-tight"
                 />
 
-                <p className="mt-4 text-base text-[#14302B]/85 leading-relaxed">
+                <p className="mt-4 text-base text-[#241A1D]/88 leading-relaxed">
                   {treatment.short_description}
                 </p>
               </div>
 
-              <div className="pt-6 border-t border-[#14302B]/10 space-y-3">
+              <div className="pt-6 border-t border-[#C27E63]/16 space-y-3">
                 <TypewriterHeading
                   as="h2"
                   text="Informações Institucionais"
-                  className="font-serif text-xl text-[#14302B]"
+                  className="font-serif text-xl text-[#241A1D]"
                 />
-                <p className="text-sm sm:text-base text-[#596C67] leading-relaxed">
+                <p className="text-sm sm:text-base text-[#6E565E] leading-relaxed">
                   {treatment.approved_info}
                 </p>
               </div>
 
               {treatment.professional_name && (
-                <div className="p-5 rounded-2xl bg-[#F5EFE8]/55 backdrop-blur-xs border border-[#14302B]/10 nf-depth-card flex items-start gap-3.5">
-                  <UserCheck className="w-5 h-5 text-[#14302B] shrink-0 mt-0.5" />
+                <div className="p-5 rounded-2xl bg-[#FDF5F7]/85 backdrop-blur-xs border border-[#C27E63]/18 nf-depth-card flex items-start gap-3.5">
+                  <UserCheck className="w-5 h-5 text-[#241A1D] shrink-0 mt-0.5" />
                   <div>
-                    <p className="text-xs uppercase tracking-wider text-[#596C67]">
+                    <p className="text-xs uppercase tracking-wider text-[#6E565E]">
                       Profissional Responsável
                     </p>
                     <TypewriterHeading
                       as="h3"
                       text={treatment.professional_name}
-                      className="mt-1 font-serif text-lg text-[#14302B]"
+                      className="mt-1 font-serif text-lg text-[#241A1D]"
                     />
-                    <p className="text-xs text-[#596C67]">
+                    <p className="text-xs text-[#6E565E]">
                       {treatment.professional_role}
                       {treatment.professional_registry
                         ? ` · ${treatment.professional_registry}`
@@ -162,14 +162,14 @@ export function TreatmentDetailPage({
                 </div>
               )}
 
-              <div className="p-6 sm:p-7 rounded-2xl border border-[#14302B]/12 bg-white/86 backdrop-blur-xs nf-depth-card space-y-4">
+              <div className="p-6 sm:p-7 rounded-2xl border border-[#C27E63]/18 bg-white/92 backdrop-blur-xs nf-depth-card space-y-4">
                 <div>
                   <TypewriterHeading
                     as="h2"
                     text="Orientação para Avaliação"
-                    className="font-serif text-xl text-[#14302B]"
+                    className="font-serif text-xl text-[#241A1D]"
                   />
-                  <p className="mt-2 text-sm text-[#596C67] leading-relaxed">
+                  <p className="mt-2 text-sm text-[#6E565E] leading-relaxed">
                     {treatment.evaluation_guidance}
                   </p>
                 </div>
@@ -179,7 +179,7 @@ export function TreatmentDetailPage({
                     <button
                       type="button"
                       onClick={() => onOpenEvaluation(treatment.name)}
-                      className="inline-flex items-center justify-center px-5 py-3 rounded-xl bg-[#14302B] text-[#FBF7F3] text-sm font-medium hover:bg-[#1D433C] nf-btn-depth min-h-[46px]"
+                      className="inline-flex items-center justify-center px-5 py-3 rounded-xl bg-[#241A1D] text-[#FFF9FB] text-sm font-medium hover:bg-[#38282D] nf-btn-depth min-h-[46px]"
                     >
                       Agendar Minha Avaliação
                     </button>
@@ -189,7 +189,7 @@ export function TreatmentDetailPage({
                     href={directWa}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-[#14302B]/20 text-[#14302B] text-sm font-medium hover:bg-[#14302B]/5 transition-colors min-h-[46px]"
+                    className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-[#C27E63]/30 text-[#241A1D] text-sm font-medium hover:bg-[#241A1D]/5 transition-colors min-h-[46px]"
                   >
                     <MessageCircle className="w-4 h-4 text-[#25D366]" />
                     <span>Falar pelo WhatsApp</span>

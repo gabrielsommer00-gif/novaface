@@ -13,40 +13,40 @@ export function PrivacyPage({ settings }: PrivacyPageProps) {
       <div className="mx-auto max-w-[820px] px-4 sm:px-6 space-y-8">
         <RevealBlock>
           <div className="space-y-3">
-            <div className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-[#596C67] font-medium">
-              <ShieldCheck className="w-4 h-4 text-[#14302B]" />
+            <div className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-[#6E565E] font-medium">
+              <ShieldCheck className="w-4 h-4 text-[#241A1D]" />
               <span>Privacidade, Ética e LGPD</span>
             </div>
             <TypewriterHeading
               as="h1"
               text="Aviso de Privacidade e Proteção de Dados"
               speedMs={28}
-              className="font-serif text-3xl sm:text-4xl text-[#14302B]"
+              className="font-serif text-3xl sm:text-4xl text-[#241A1D]"
             />
-            <p className="text-sm text-[#596C67]">
+            <p className="text-sm text-[#6E565E]">
               {settings.clinic_name} — {settings.unit_label}
             </p>
           </div>
         </RevealBlock>
 
-        <div className="space-y-6 text-sm sm:text-base text-[#14302B]/85 leading-relaxed">
+        <div className="space-y-6 text-sm sm:text-base text-[#241A1D]/88 leading-relaxed">
           <RevealBlock delay={0.04}>
-            <section className="p-6 rounded-2xl border border-[#14302B]/12 bg-white/86 backdrop-blur-xs nf-depth-card space-y-2.5">
+            <section className="p-6 rounded-2xl border border-[#C27E63]/18 bg-white/92 backdrop-blur-xs nf-depth-card space-y-2.5">
               <TypewriterHeading
                 as="h2"
                 text="1. Finalidade dos dados coletados"
-                className="font-serif text-xl text-[#14302B]"
+                className="font-serif text-xl text-[#241A1D]"
               />
               <p>{settings.privacy_policy_note}</p>
             </section>
           </RevealBlock>
 
           <RevealBlock delay={0.08}>
-            <section className="p-6 rounded-2xl border border-[#14302B]/12 bg-white/86 backdrop-blur-xs nf-depth-card space-y-2.5">
+            <section className="p-6 rounded-2xl border border-[#C27E63]/18 bg-white/92 backdrop-blur-xs nf-depth-card space-y-2.5">
               <TypewriterHeading
                 as="h2"
                 text="2. Ausência de coleta clínica on-line"
-                className="font-serif text-xl text-[#14302B]"
+                className="font-serif text-xl text-[#241A1D]"
               />
               <p>
                 Nossos formulários digitais solicitam apenas nome, procedimento
@@ -60,11 +60,11 @@ export function PrivacyPage({ settings }: PrivacyPageProps) {
           </RevealBlock>
 
           <RevealBlock delay={0.12}>
-            <section className="p-6 rounded-2xl border border-[#14302B]/12 bg-white/86 backdrop-blur-xs nf-depth-card space-y-2.5">
+            <section className="p-6 rounded-2xl border border-[#C27E63]/18 bg-white/92 backdrop-blur-xs nf-depth-card space-y-2.5">
               <TypewriterHeading
                 as="h2"
                 text="3. Política de retenção e acesso restrito"
-                className="font-serif text-xl text-[#14302B]"
+                className="font-serif text-xl text-[#241A1D]"
               />
               <p>
                 As solicitações registradas ficam restritas à administração
@@ -80,11 +80,11 @@ export function PrivacyPage({ settings }: PrivacyPageProps) {
           </RevealBlock>
 
           <RevealBlock delay={0.16}>
-            <section className="p-6 rounded-2xl border border-[#14302B]/12 bg-white/86 backdrop-blur-xs nf-depth-card space-y-2.5">
+            <section className="p-6 rounded-2xl border border-[#C27E63]/18 bg-white/92 backdrop-blur-xs nf-depth-card space-y-2.5">
               <TypewriterHeading
                 as="h2"
                 text="4. Transparência visual e autorização de imagem"
-                className="font-serif text-xl text-[#14302B]"
+                className="font-serif text-xl text-[#241A1D]"
               />
               <p>
                 Todas as imagens apresentadas na plataforma diferenciam

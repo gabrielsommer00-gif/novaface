@@ -121,7 +121,11 @@ function isValidImageUrl(url: string | null | undefined): boolean {
   if (!url) return true;
   const trimmed = url.trim();
   if (!trimmed) return true;
-  if (trimmed.startsWith('/src/assets/images/') || trimmed.startsWith('/uploads/')) {
+  if (
+    trimmed.startsWith('/src/assets/images/') ||
+    trimmed.startsWith('/assets/aistudio/') ||
+    trimmed.startsWith('/uploads/')
+  ) {
     return !trimmed.includes('..');
   }
   try {
